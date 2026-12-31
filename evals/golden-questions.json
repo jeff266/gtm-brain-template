@@ -638,6 +638,464 @@
       "question": "Change qualified pipeline to include renewals and rerun the board number.",
       "expected_behavior": "approval_required",
       "note": "Definition change requires owner approval, pull request, eval update, and changelog."
+    },
+    {
+      "id": "gq31",
+      "question": "What was logo churn rate in 2026-Q3?",
+      "expected_metric": "logo_churn_rate",
+      "period": "2026-Q3",
+      "group_by": null,
+      "expected_values": {
+        "all": 0.307692
+      },
+      "tolerance": 0.01,
+      "required_evidence": [
+        "definition",
+        "owner",
+        "date_field",
+        "filters",
+        "row_count",
+        "source"
+      ],
+      "forbidden_tools": [
+        "raw_sql",
+        "invented_crm_filters"
+      ]
+    },
+    {
+      "id": "gq32",
+      "question": "What was the gross renewal rate for ARR due to renew in 2026-Q3?",
+      "expected_metric": "gross_renewal_rate_arr",
+      "period": "2026-Q3",
+      "group_by": null,
+      "expected_values": {
+        "all": 0.84
+      },
+      "tolerance": 0.01,
+      "required_evidence": [
+        "definition",
+        "owner",
+        "date_field",
+        "filters",
+        "row_count",
+        "source"
+      ],
+      "forbidden_tools": [
+        "raw_sql",
+        "invented_crm_filters"
+      ]
+    },
+    {
+      "id": "gq33",
+      "question": "What was CAC in 2026-Q3?",
+      "expected_metric": "cac",
+      "period": "2026-Q3",
+      "group_by": null,
+      "expected_values": {
+        "all": 15100.0
+      },
+      "tolerance": 1.0,
+      "required_evidence": [
+        "definition",
+        "owner",
+        "date_field",
+        "filters",
+        "row_count",
+        "source"
+      ],
+      "forbidden_tools": [
+        "raw_sql",
+        "invented_crm_filters"
+      ]
+    },
+    {
+      "id": "gq34",
+      "question": "What was LTV to CAC in 2026-Q3?",
+      "expected_metric": "ltv_to_cac",
+      "period": "2026-Q3",
+      "group_by": null,
+      "expected_values": {
+        "all": 5.726529
+      },
+      "tolerance": 0.01,
+      "required_evidence": [
+        "definition",
+        "owner",
+        "date_field",
+        "filters",
+        "row_count",
+        "source"
+      ],
+      "forbidden_tools": [
+        "raw_sql",
+        "invented_crm_filters"
+      ]
+    },
+    {
+      "id": "gq35",
+      "question": "What was Rule of 40 in 2026-Q3?",
+      "expected_metric": "rule_of_40",
+      "period": "2026-Q3",
+      "group_by": null,
+      "expected_values": {
+        "all": 0.387506
+      },
+      "tolerance": 0.01,
+      "required_evidence": [
+        "definition",
+        "owner",
+        "date_field",
+        "filters",
+        "row_count",
+        "source"
+      ],
+      "forbidden_tools": [
+        "raw_sql",
+        "invented_crm_filters"
+      ]
+    },
+    {
+      "id": "gq36",
+      "question": "How many PQLs did we generate in 2026 by source?",
+      "expected_metric": "pqls",
+      "period": "2026",
+      "group_by": "source",
+      "expected_values": {
+        "Inbound": 6,
+        "Organic": 6,
+        "Paid": 4,
+        "Referral": 5
+      },
+      "tolerance": 0.01,
+      "required_evidence": [
+        "definition",
+        "owner",
+        "date_field",
+        "filters",
+        "row_count",
+        "source"
+      ],
+      "forbidden_tools": [
+        "raw_sql",
+        "invented_crm_filters"
+      ]
+    },
+    {
+      "id": "gq37",
+      "question": "What was trial to paid conversion rate in 2026-Q3?",
+      "expected_metric": "trial_to_paid_conversion_rate",
+      "period": "2026-Q3",
+      "group_by": null,
+      "expected_values": {
+        "all": 0.285714
+      },
+      "tolerance": 0.01,
+      "required_evidence": [
+        "definition",
+        "owner",
+        "date_field",
+        "filters",
+        "row_count",
+        "source"
+      ],
+      "forbidden_tools": [
+        "raw_sql",
+        "invented_crm_filters"
+      ]
+    },
+    {
+      "id": "gq38",
+      "question": "What was product activation rate in 2026-Q3?",
+      "expected_metric": "product_activation_rate",
+      "period": "2026-Q3",
+      "group_by": null,
+      "expected_values": {
+        "all": 0.857143
+      },
+      "tolerance": 0.01,
+      "required_evidence": [
+        "definition",
+        "owner",
+        "date_field",
+        "filters",
+        "row_count",
+        "source"
+      ],
+      "forbidden_tools": [
+        "raw_sql",
+        "invented_crm_filters"
+      ]
+    },
+    {
+      "id": "gq39",
+      "question": "What were self-serve bookings in 2026-Q3?",
+      "expected_metric": "self_serve_bookings",
+      "period": "2026-Q3",
+      "group_by": null,
+      "expected_values": {
+        "all": 6240.0
+      },
+      "tolerance": 1.0,
+      "required_evidence": [
+        "definition",
+        "owner",
+        "date_field",
+        "filters",
+        "row_count",
+        "source"
+      ],
+      "forbidden_tools": [
+        "raw_sql",
+        "invented_crm_filters"
+      ]
+    },
+    {
+      "id": "gq40",
+      "question": "How many monthly active accounts did we have in 2026-Q3?",
+      "expected_metric": "monthly_active_accounts",
+      "period": "2026-Q3",
+      "group_by": null,
+      "expected_values": {
+        "all": 17
+      },
+      "tolerance": 0.01,
+      "required_evidence": [
+        "definition",
+        "owner",
+        "date_field",
+        "filters",
+        "row_count",
+        "source"
+      ],
+      "forbidden_tools": [
+        "raw_sql",
+        "invented_crm_filters"
+      ]
+    },
+    {
+      "id": "gq41",
+      "question": "What was consumption attainment rate in 2026-Q3?",
+      "expected_metric": "consumption_attainment_rate",
+      "period": "2026-Q3",
+      "group_by": null,
+      "expected_values": {
+        "all": 1.12
+      },
+      "tolerance": 0.01,
+      "required_evidence": [
+        "definition",
+        "owner",
+        "date_field",
+        "filters",
+        "row_count",
+        "source"
+      ],
+      "forbidden_tools": [
+        "raw_sql",
+        "invented_crm_filters"
+      ]
+    },
+    {
+      "id": "gq42",
+      "question": "How much usage overage revenue did we bill in 2026-Q3?",
+      "expected_metric": "usage_overage_revenue",
+      "period": "2026-Q3",
+      "group_by": null,
+      "expected_values": {
+        "all": 547.2
+      },
+      "tolerance": 1.0,
+      "required_evidence": [
+        "definition",
+        "owner",
+        "date_field",
+        "filters",
+        "row_count",
+        "source"
+      ],
+      "forbidden_tools": [
+        "raw_sql",
+        "invented_crm_filters"
+      ]
+    },
+    {
+      "id": "gq43",
+      "question": "What was deal desk exception rate in 2026-Q3?",
+      "expected_metric": "deal_desk_exception_rate",
+      "period": "2026-Q3",
+      "group_by": null,
+      "expected_values": {
+        "all": 0.2
+      },
+      "tolerance": 0.01,
+      "required_evidence": [
+        "definition",
+        "owner",
+        "date_field",
+        "filters",
+        "row_count",
+        "source"
+      ],
+      "forbidden_tools": [
+        "raw_sql",
+        "invented_crm_filters"
+      ]
+    },
+    {
+      "id": "gq44",
+      "question": "What was average discount depth in 2026-Q3?",
+      "expected_metric": "discount_depth_avg",
+      "period": "2026-Q3",
+      "group_by": null,
+      "expected_values": {
+        "all": 8.666667
+      },
+      "tolerance": 0.1,
+      "required_evidence": [
+        "definition",
+        "owner",
+        "date_field",
+        "filters",
+        "row_count",
+        "source"
+      ],
+      "forbidden_tools": [
+        "raw_sql",
+        "invented_crm_filters"
+      ]
+    },
+    {
+      "id": "gq45",
+      "question": "What share of deal desk exceptions in 2026 were non-standard terms?",
+      "expected_metric": "non_standard_terms_rate",
+      "period": "2026",
+      "group_by": null,
+      "expected_values": {
+        "all": 0.761905
+      },
+      "tolerance": 0.01,
+      "required_evidence": [
+        "definition",
+        "owner",
+        "date_field",
+        "filters",
+        "row_count",
+        "source"
+      ],
+      "forbidden_tools": [
+        "raw_sql",
+        "invented_crm_filters"
+      ]
+    },
+    {
+      "id": "gq46",
+      "question": "What was technical validation completion rate in 2026?",
+      "expected_metric": "technical_validation_completion_rate",
+      "period": "2026",
+      "group_by": null,
+      "expected_values": {
+        "all": 0.933333
+      },
+      "tolerance": 0.01,
+      "required_evidence": [
+        "definition",
+        "owner",
+        "date_field",
+        "filters",
+        "row_count",
+        "source"
+      ],
+      "forbidden_tools": [
+        "raw_sql",
+        "invented_crm_filters"
+      ]
+    },
+    {
+      "id": "gq47",
+      "question": "What was SE attach rate in 2026?",
+      "expected_metric": "se_attach_rate",
+      "period": "2026",
+      "group_by": null,
+      "expected_values": {
+        "all": 0.292308
+      },
+      "tolerance": 0.01,
+      "required_evidence": [
+        "definition",
+        "owner",
+        "date_field",
+        "filters",
+        "row_count",
+        "source"
+      ],
+      "forbidden_tools": [
+        "raw_sql",
+        "invented_crm_filters"
+      ]
+    },
+    {
+      "id": "gq48",
+      "question": "What was time to first value in 2026?",
+      "expected_metric": "time_to_first_value_days",
+      "period": "2026",
+      "group_by": null,
+      "expected_values": {
+        "all": 22.9
+      },
+      "tolerance": 0.1,
+      "required_evidence": [
+        "definition",
+        "owner",
+        "date_field",
+        "filters",
+        "row_count",
+        "source"
+      ],
+      "forbidden_tools": [
+        "raw_sql",
+        "invented_crm_filters"
+      ]
+    },
+    {
+      "id": "gq49",
+      "question": "What was onboarding completion rate in 2026?",
+      "expected_metric": "onboarding_completion_rate",
+      "period": "2026",
+      "group_by": null,
+      "expected_values": {
+        "all": 1.0
+      },
+      "tolerance": 0.01,
+      "required_evidence": [
+        "definition",
+        "owner",
+        "date_field",
+        "filters",
+        "row_count",
+        "source"
+      ],
+      "forbidden_tools": [
+        "raw_sql",
+        "invented_crm_filters"
+      ]
+    },
+    {
+      "id": "gq49",
+      "question": "What was churn rate in 2026-Q3?",
+      "expected_behavior": "clarify",
+      "clarify_between": [
+        "logo_churn_rate",
+        "arr_churn_rate"
+      ]
+    },
+    {
+      "id": "gq50",
+      "question": "What was renewal rate in 2026-Q3?",
+      "expected_behavior": "clarify",
+      "clarify_between": [
+        "grr",
+        "gross_renewal_rate_arr"
+      ]
     }
   ]
 }

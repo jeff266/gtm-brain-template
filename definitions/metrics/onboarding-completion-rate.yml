@@ -1,0 +1,35 @@
+name: onboarding_completion_rate
+label: Onboarding Completion Rate
+version: 1
+status: certified
+definition: Share of onboardings kicked off in the period that reached live status.
+owner: Implementation / CS / RevOps
+entity: onboarding
+date_field: kickoff_date
+measure:
+  type: ratio
+  numerator_filters:
+  - field: status
+    operator: eq
+    value: live
+  denominator_filters: []
+filters: []
+exclusions:
+- is_test = true
+dimensions:
+- csm_owner
+synonyms:
+- onboarding success rate
+- go-live rate
+do_not_confuse_with:
+- time_to_first_value_days
+- stalled_onboarding_rate
+caveats:
+- Cohort by kickoff date. Recent cohorts may still go live after this snapshot.
+examples:
+- What was onboarding completion rate in 2026-Q3?
+clarification_triggers: []
+change_log:
+- version: 1
+  date: '2026-12-31'
+  note: Added in the PLG/usage/deal desk/SE/implementation expansion.

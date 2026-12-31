@@ -1,0 +1,41 @@
+name: avg_se_cycle_days
+label: Average SE Engagement Length
+version: 1
+status: certified
+definition: Average days from start to end for completed POC and POV engagements that
+  started in the period.
+owner: Sales Engineering / RevOps
+entity: se_engagements
+date_field: start_date
+measure:
+  type: days_between_average
+  start_field: start_date
+  end_field: end_date
+filters:
+- field: type
+  operator: in
+  value:
+  - poc
+  - pov
+- field: end_date
+  operator: not_empty
+  value: true
+exclusions:
+- is_test = true
+dimensions:
+- type
+- se_owner
+synonyms:
+- POC length
+- SE cycle time
+do_not_confuse_with:
+- sales_cycle_days
+caveats:
+- Engagements without an end date are excluded, not treated as zero days.
+examples:
+- What was average SE engagement length in 2026-Q3?
+clarification_triggers: []
+change_log:
+- version: 1
+  date: '2026-12-31'
+  note: Added in the PLG/usage/deal desk/SE/implementation expansion.

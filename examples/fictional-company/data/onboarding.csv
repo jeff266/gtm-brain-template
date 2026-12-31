@@ -1,0 +1,18 @@
+onboarding_id,account_id,subscription_id,kickoff_date,go_live_date,csm_owner,services_attached,status,is_test
+onb_001,acct_001,sub_001,2025-07-03,2025-07-22,Yuki CSM,false,live,false
+onb_002,acct_004,sub_004,2025-09-28,2025-10-21,Noor CSM,true,live,false
+onb_003,acct_007,sub_007,2025-12-24,2026-01-21,Theo CSM,true,live,false
+onb_004,acct_010,sub_010,2026-03-21,2026-04-17,Theo CSM,true,live,false
+onb_005,acct_013,sub_013,2026-06-16,2026-07-05,Noor CSM,false,live,false
+onb_006,acct_016,sub_016,2026-09-11,2026-10-11,Yuki CSM,false,live,false
+onb_007,acct_019,sub_019,2025-09-08,2025-09-21,Yuki CSM,false,live,false
+onb_008,acct_022,sub_022,2025-12-04,,Theo CSM,false,stalled,false
+onb_009,acct_025,sub_025,2026-03-01,2026-03-15,Noor CSM,false,live,false
+onb_010,acct_028,sub_028,2026-05-27,2026-06-20,Yuki CSM,false,live,false
+onb_011,acct_031,sub_031,2026-08-22,2026-09-17,Noor CSM,true,live,false
+onb_012,acct_034,sub_034,2025-08-19,2025-09-07,Yuki CSM,true,live,false
+onb_013,acct_037,sub_037,2025-11-14,2025-12-13,Theo CSM,true,live,false
+onb_014,acct_040,sub_040,2026-02-09,2026-02-27,Theo CSM,true,live,false
+onb_015,acct_043,sub_043,2026-05-07,2026-06-05,Theo CSM,false,live,false
+onb_016,acct_046,sub_046,2026-08-02,2026-08-16,Noor CSM,false,live,false
+onb_test,acct_test,sub_test,2026-10-03,2026-10-20,Noor CSM,false,live,true

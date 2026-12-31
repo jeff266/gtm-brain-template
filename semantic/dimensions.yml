@@ -9,3 +9,9 @@ dimensions:
   forecast_category: Pipeline, Best Case, Commit, or Closed.
   seniority: Contact seniority.
   lifecycle_stage: Contact lifecycle stage.
+  plan_type: Self-serve or sales-assisted trial plan.
+  event_type: Product usage event type (login, feature_use, api_call).
+  feature: Product feature touched by a usage event.
+  csm_owner: Customer success manager running the onboarding.
+  se_owner: Sales engineer running the engagement.
+  status: Record-specific lifecycle status (onboarding or deal exception status).

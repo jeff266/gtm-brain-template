@@ -1,0 +1,5 @@
+period,period_start_date,period_end_date,revenue,opex_total,gross_margin_pct,sales_marketing_spend,new_customers_count,customer_count_total,logo_churn_rate_annual,arr_growth_rate_yoy,is_test
+2026-Q1,2026-01-01,2026-03-31,402000,410000,0.78,140000,11,46,0.09,0.34,false
+2026-Q2,2026-04-01,2026-06-30,418000,405000,0.79,146000,9,48,0.085,0.31,false
+2026-Q3,2026-07-01,2026-09-30,441000,398000,0.8,151000,10,51,0.08,0.29,false
+2026-Q4,2026-10-01,2026-12-31,463000,402000,0.8,158000,12,55,0.078,0.27,false

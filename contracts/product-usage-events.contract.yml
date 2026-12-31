@@ -1,0 +1,8 @@
+owner: Product
+grain: one row per product usage event
+primary_key: event_id
+required_fields: [event_id, account_id, contact_id, event_date, event_type, feature, is_test]
+allowed_values:
+  event_type: [login, feature_use, api_call]
+ai_use: monthly active accounts, feature adoption
+breaking_change_policy: pull request plus Product approval

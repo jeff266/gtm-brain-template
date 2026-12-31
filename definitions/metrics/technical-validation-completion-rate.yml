@@ -1,0 +1,43 @@
+name: technical_validation_completion_rate
+label: Technical Validation Completion Rate
+version: 1
+status: certified
+definition: Share of POC, POV, and technical validation engagements started in the
+  period that reached an end date.
+owner: Sales Engineering / RevOps
+entity: se_engagements
+date_field: start_date
+measure:
+  type: ratio
+  numerator_filters:
+  - field: end_date
+    operator: not_empty
+    value: true
+  denominator_filters: []
+filters:
+- field: type
+  operator: in
+  value:
+  - poc
+  - pov
+  - technical_validation
+exclusions:
+- is_test = true
+dimensions:
+- type
+- se_owner
+synonyms:
+- technical validation rate
+- SE completion rate
+do_not_confuse_with:
+- poc_win_rate
+caveats:
+- Completion means the engagement closed out, not that it was won. Pair with poc_win_rate
+  for outcome.
+examples:
+- What was technical validation completion rate in 2026-Q3?
+clarification_triggers: []
+change_log:
+- version: 1
+  date: '2026-12-31'
+  note: Added in the PLG/usage/deal desk/SE/implementation expansion.

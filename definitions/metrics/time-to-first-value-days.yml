@@ -1,0 +1,38 @@
+name: time_to_first_value_days
+label: Time to First Value
+version: 1
+status: certified
+definition: Average days from onboarding kickoff to go-live for onboardings that went
+  live, by go-live date.
+owner: Implementation / CS / RevOps
+entity: onboarding
+date_field: go_live_date
+measure:
+  type: days_between_average
+  start_field: kickoff_date
+  end_field: go_live_date
+filters:
+- field: status
+  operator: eq
+  value: live
+exclusions:
+- is_test = true
+dimensions:
+- csm_owner
+- status
+synonyms:
+- time to value
+- TTFV
+- time to go-live
+do_not_confuse_with:
+- onboarding_completion_rate
+caveats:
+- Stalled and in-progress onboardings are excluded from the average, not counted as
+  zero or infinite days.
+examples:
+- What was time to first value in 2026-Q3?
+clarification_triggers: []
+change_log:
+- version: 1
+  date: '2026-12-31'
+  note: Added in the PLG/usage/deal desk/SE/implementation expansion.

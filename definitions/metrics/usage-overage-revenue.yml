@@ -1,0 +1,30 @@
+name: usage_overage_revenue
+label: Usage Overage Revenue
+version: 1
+status: certified
+definition: Sum of billed overage revenue from accounts that exceeded committed usage
+  in the period.
+owner: Finance / RevOps
+entity: usage_consumption
+date_field: period_end_date
+measure:
+  type: sum
+  field: overage_revenue
+filters: []
+exclusions:
+- is_test = true
+dimensions: []
+synonyms:
+- overage revenue
+do_not_confuse_with:
+- consumption_attainment_rate
+caveats:
+- Billed overage only. Does not include committed-but-unused units, which show up
+  as attainment below 1.0 instead.
+examples:
+- How much usage overage revenue did we bill in 2026-Q3?
+clarification_triggers: []
+change_log:
+- version: 1
+  date: '2026-12-31'
+  note: Added in the PLG/usage/deal desk/SE/implementation expansion.

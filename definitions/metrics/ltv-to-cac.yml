@@ -1,0 +1,31 @@
+name: ltv_to_cac
+label: LTV:CAC Ratio
+version: 1
+status: certified
+definition: Lifetime value (ARPA times gross margin divided by annual logo churn rate)
+  divided by customer acquisition cost for the period.
+owner: Finance / RevOps
+entity: financials
+date_field: period_end_date
+measure:
+  type: ltv_to_cac
+filters: []
+exclusions:
+- is_test = true
+dimensions: []
+synonyms:
+- LTV to CAC
+- LTV/CAC
+do_not_confuse_with:
+- cac
+caveats:
+- Uses the finance roll-up's logo_churn_rate_annual input, which can differ from the
+  CRM-derived logo_churn_rate metric for a single quarter. Reconcile the two before
+  using this in a board deck.
+examples:
+- What was LTV to CAC in 2026-Q3?
+clarification_triggers: []
+change_log:
+- version: 1
+  date: '2026-12-31'
+  note: Added in the PLG/usage/deal desk/SE/implementation expansion.

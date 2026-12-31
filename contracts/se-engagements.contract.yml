@@ -1,0 +1,9 @@
+owner: Sales Engineering
+grain: one row per sales engineering engagement
+primary_key: engagement_id
+required_fields: [engagement_id, opportunity_id, account_id, se_owner, type, start_date, end_date, outcome, is_test]
+allowed_values:
+  type: [poc, pov, demo, technical_validation]
+  outcome: [won, lost, no_decision, in_progress]
+ai_use: POC win rate, technical validation completion rate, SE attach rate, average SE engagement length
+breaking_change_policy: pull request plus Sales Engineering approval

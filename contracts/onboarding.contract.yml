@@ -1,0 +1,9 @@
+owner: Implementation / CS
+grain: one row per subscription onboarding
+primary_key: onboarding_id
+required_fields: [onboarding_id, account_id, subscription_id, kickoff_date, go_live_date, csm_owner, services_attached, status, is_test]
+allowed_values:
+  status: [live, in_progress, stalled]
+  services_attached: ["true", "false"]
+ai_use: time to first value, onboarding completion rate, services attach rate, stalled onboarding rate
+breaking_change_policy: pull request plus Implementation and CS approval

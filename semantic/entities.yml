@@ -23,3 +23,31 @@ entities:
     primary_key: activity_id
     table: activities.csv
     description: Synthetic sales activity with stated facts.
+  - name: financials
+    primary_key: period
+    table: financials.csv
+    description: Fictional finance roll-up inputs (revenue, opex, spend) used for CAC, LTV:CAC, and Rule of 40.
+  - name: trial
+    primary_key: trial_id
+    table: trials.csv
+    description: Fictional self-serve or sales-assisted product trial, used for PLG funnel metrics.
+  - name: product_usage_event
+    primary_key: event_id
+    table: product_usage_events.csv
+    description: Fictional product usage telemetry event, used for active-account and feature-adoption metrics.
+  - name: usage_consumption
+    primary_key: consumption_id
+    table: usage_consumption.csv
+    description: Fictional usage-based billing true-up per account per period (committed vs. actual units).
+  - name: deal_exception
+    primary_key: exception_id
+    table: deal_exceptions.csv
+    description: Fictional deal desk exception (discount, non-standard terms, multi-year, custom MSA).
+  - name: se_engagement
+    primary_key: engagement_id
+    table: se_engagements.csv
+    description: Fictional sales engineering engagement (POC, POV, demo, technical validation) tied to an opportunity.
+  - name: onboarding
+    primary_key: onboarding_id
+    table: onboarding.csv
+    description: Fictional implementation/onboarding record tied to a subscription, from kickoff to go-live.

@@ -48,3 +48,18 @@ acct_046,Vertex Labs 4,SMB,Manufacturing,11-50,Central,Customer,Jordan Lee,Tier 
 acct_047,Silverline 4,Mid-Market,Retail,51-500,East,Opportunity,Priya Patel,Tier 2,false
 acct_048,Metro Dental 4,Enterprise,Professional Services,501+,EMEA,Lead,Sam Rivera,Tier 3,false
 acct_test,Internal Test Account,SMB,Internal,1-10,West,Customer,Avery Chen,Tier 3,true
+acct_101,Self-Serve Co 1,SMB,Healthcare Ops,11-50,Central,Customer,Self-Serve,Tier 1,false
+acct_102,Self-Serve Co 2,SMB,Fintech,1-10,East,Customer,Self-Serve,Tier 1,false
+acct_103,Self-Serve Co 3,SMB,Manufacturing,11-50,EMEA,Opportunity,Self-Serve,Tier 1,false
+acct_104,Self-Serve Co 4,SMB,Retail,1-10,West,Customer,Self-Serve,Tier 1,false
+acct_105,Self-Serve Co 5,SMB,Professional Services,11-50,Central,Customer,Self-Serve,Tier 1,false
+acct_106,Self-Serve Co 6,SMB,Logistics,1-10,East,Opportunity,Self-Serve,Tier 1,false
+acct_107,Self-Serve Co 7,SMB,Healthcare Ops,11-50,EMEA,Customer,Self-Serve,Tier 1,false
+acct_108,Self-Serve Co 8,SMB,Fintech,1-10,West,Customer,Self-Serve,Tier 1,false
+acct_109,Self-Serve Co 9,SMB,Manufacturing,11-50,Central,Opportunity,Self-Serve,Tier 1,false
+acct_110,Self-Serve Co 10,SMB,Retail,1-10,East,Customer,Self-Serve,Tier 1,false
+acct_111,Self-Serve Co 11,SMB,Professional Services,11-50,EMEA,Customer,Self-Serve,Tier 1,false
+acct_112,Self-Serve Co 12,SMB,Logistics,1-10,West,Opportunity,Self-Serve,Tier 1,false
+acct_113,Self-Serve Co 13,SMB,Healthcare Ops,11-50,Central,Customer,Self-Serve,Tier 1,false
+acct_114,Self-Serve Co 14,SMB,Fintech,1-10,East,Customer,Self-Serve,Tier 1,false
+acct_115,Self-Serve Co 15,SMB,Manufacturing,11-50,EMEA,Opportunity,Self-Serve,Tier 1,false

@@ -1,0 +1,6 @@
+owner: Finance / Product
+grain: one row per account per billing period
+primary_key: consumption_id
+required_fields: [consumption_id, account_id, period, period_end_date, committed_units, actual_units, overage_units, overage_revenue, is_test]
+ai_use: consumption attainment rate, usage overage revenue
+breaking_change_policy: pull request plus Finance approval

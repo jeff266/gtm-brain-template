@@ -8,3 +8,21 @@ exposures:
   - name: funnel_review
     owner: Marketing Ops
     metrics: [mqls, sals, sqls, sqos, mql_to_sql_rate]
+  - name: plg_review
+    owner: Product / RevOps
+    metrics: [pqls, trial_to_paid_conversion_rate, product_activation_rate, self_serve_bookings, monthly_active_accounts]
+  - name: usage_billing_review
+    owner: Finance / Product
+    metrics: [consumption_attainment_rate, usage_overage_revenue]
+  - name: deal_desk_review
+    owner: Deal Desk
+    metrics: [deal_desk_exception_rate, discount_depth_avg, deal_desk_cycle_time_days, non_standard_terms_rate]
+  - name: sales_engineering_review
+    owner: Sales Engineering
+    metrics: [poc_win_rate, technical_validation_completion_rate, se_attach_rate, avg_se_cycle_days]
+  - name: implementation_review
+    owner: Implementation / CS
+    metrics: [time_to_first_value_days, onboarding_completion_rate, services_attach_rate, stalled_onboarding_rate]
+  - name: efficiency_review
+    owner: Finance / RevOps
+    metrics: [cac, ltv_to_cac, rule_of_40, logo_churn_rate, gross_renewal_rate_arr]

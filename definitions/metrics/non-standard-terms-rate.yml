@@ -1,0 +1,36 @@
+name: non_standard_terms_rate
+label: Non-Standard Terms Rate
+version: 1
+status: certified
+definition: Share of deal desk exceptions in the period that are not a simple discount
+  (non-standard terms, multi-year, or custom MSA).
+owner: Deal Desk / Legal / RevOps
+entity: deal_exceptions
+date_field: requested_date
+measure:
+  type: ratio
+  numerator_filters:
+  - field: type
+    operator: not_in
+    value:
+    - discount
+  denominator_filters: []
+filters: []
+exclusions:
+- is_test = true
+dimensions:
+- type
+synonyms:
+- legal exception rate
+do_not_confuse_with:
+- deal_desk_exception_rate
+caveats:
+- Share of exceptions, not share of all closed-won deals. Pair with deal_desk_exception_rate
+  for the full picture.
+examples:
+- What share of deal desk exceptions in 2026-Q3 were non-standard terms?
+clarification_triggers: []
+change_log:
+- version: 1
+  date: '2026-12-31'
+  note: Added in the PLG/usage/deal desk/SE/implementation expansion.
