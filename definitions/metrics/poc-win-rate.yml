@@ -1,0 +1,46 @@
+name: poc_win_rate
+label: POC Win Rate
+version: 1
+status: certified
+definition: Closed-won POC engagements divided by closed-won plus closed-lost POC
+  engagements that ended in the period.
+owner: Sales Engineering / RevOps
+entity: se_engagements
+date_field: end_date
+measure:
+  type: ratio
+  numerator_filters:
+  - field: outcome
+    operator: eq
+    value: won
+  denominator_filters:
+  - field: outcome
+    operator: in
+    value:
+    - won
+    - lost
+filters:
+- field: type
+  operator: eq
+  value: poc
+exclusions:
+- is_test = true
+dimensions:
+- type
+- se_owner
+synonyms:
+- POC win rate
+- proof of concept win rate
+do_not_confuse_with:
+- technical_validation_completion_rate
+- win_rate_count
+caveats:
+- Engagements still in progress or no-decision are excluded from this ratio, not counted
+  as losses.
+examples:
+- What was POC win rate in 2026-Q3?
+clarification_triggers: []
+change_log:
+- version: 1
+  date: '2026-12-31'
+  note: Added in the PLG/usage/deal desk/SE/implementation expansion.

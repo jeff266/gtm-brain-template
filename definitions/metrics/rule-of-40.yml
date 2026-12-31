@@ -1,0 +1,28 @@
+name: rule_of_40
+label: Rule of 40
+version: 1
+status: certified
+definition: Year-over-year ARR growth rate plus profit margin (revenue minus total
+  opex, divided by revenue) for the period.
+owner: Finance / RevOps
+entity: financials
+date_field: period_end_date
+measure:
+  type: rule_of_40
+filters: []
+exclusions:
+- is_test = true
+dimensions: []
+synonyms:
+- Rule of Forty
+do_not_confuse_with: []
+caveats:
+- Margin here is an operating-expense proxy from financials.csv, not GAAP free cash
+  flow margin. State which margin definition you used when you report this externally.
+examples:
+- What was Rule of 40 in 2026-Q3?
+clarification_triggers: []
+change_log:
+- version: 1
+  date: '2026-12-31'
+  note: Added in the PLG/usage/deal desk/SE/implementation expansion.

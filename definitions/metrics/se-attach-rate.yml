@@ -1,0 +1,47 @@
+name: se_attach_rate
+label: SE Attach Rate
+version: 1
+status: certified
+definition: Share of new business and expansion opportunities created in the period
+  with a sales engineering engagement.
+owner: Sales Engineering / RevOps
+entity: opportunities
+date_field: created_date
+measure:
+  type: ratio
+  numerator_filters:
+  - field: is_se_engaged
+    operator: eq
+    value: 'true'
+  denominator_filters: []
+filters:
+- field: type
+  operator: in
+  value:
+  - new_business
+  - expansion
+exclusions:
+- is_test = true
+dimensions:
+- segment
+- industry
+- region
+- owner
+- source
+- type
+- stage
+- forecast_category
+synonyms:
+- SE engagement rate
+- solutions engineering attach rate
+do_not_confuse_with: []
+caveats:
+- Flag is set at a deal-amount threshold in the synthetic data. Replace with your
+  actual SE engagement criteria.
+examples:
+- What was SE attach rate in 2026-Q3?
+clarification_triggers: []
+change_log:
+- version: 1
+  date: '2026-12-31'
+  note: Added in the PLG/usage/deal desk/SE/implementation expansion.

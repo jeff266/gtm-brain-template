@@ -1,0 +1,9 @@
+owner: Product / RevOps
+grain: one row per trial
+primary_key: trial_id
+required_fields: [trial_id, account_id, contact_id, plan_type, source, trial_start_date, trial_end_date, pql_date, activated_date, converted, conversion_date, arr_value, is_test]
+allowed_values:
+  plan_type: [self_serve, sales_assisted]
+  converted: ["true", "false"]
+ai_use: PQLs, trial to paid conversion rate, product activation rate, self-serve bookings
+breaking_change_policy: pull request plus Product and RevOps approval

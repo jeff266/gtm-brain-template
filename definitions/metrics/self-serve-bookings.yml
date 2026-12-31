@@ -1,0 +1,40 @@
+name: self_serve_bookings
+label: Self-Serve Bookings
+version: 1
+status: certified
+definition: Sum of ARR value from self-serve trials that converted to paid in the
+  period, by conversion date.
+owner: Product / RevOps
+entity: trials
+date_field: conversion_date
+measure:
+  type: sum
+  field: arr_value
+filters:
+- field: converted
+  operator: eq
+  value: 'true'
+- field: plan_type
+  operator: eq
+  value: self_serve
+exclusions:
+- is_test = true
+dimensions:
+- source
+synonyms:
+- self-serve ARR
+- PLG bookings
+do_not_confuse_with:
+- bookings
+- new_arr
+caveats:
+- Separate from the sales-led bookings metric, which is sourced from opportunities.csv.
+  Do not add the two without checking for double-counted accounts that moved from
+  self-serve to sales-assisted.
+examples:
+- What were self-serve bookings in 2026-Q3?
+clarification_triggers: []
+change_log:
+- version: 1
+  date: '2026-12-31'
+  note: Added in the PLG/usage/deal desk/SE/implementation expansion.

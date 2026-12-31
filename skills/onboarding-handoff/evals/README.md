@@ -1,0 +1,1 @@
+Cases to add here: a stalled onboarding correctly flagged with evidence rather than softened language, and a handoff-creation request correctly routed through an approval packet rather than written back directly.

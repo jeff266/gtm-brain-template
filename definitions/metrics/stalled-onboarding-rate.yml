@@ -1,0 +1,35 @@
+name: stalled_onboarding_rate
+label: Stalled Onboarding Rate
+version: 1
+status: certified
+definition: Share of onboardings kicked off in the period that stalled before going
+  live.
+owner: Implementation / CS / RevOps
+entity: onboarding
+date_field: kickoff_date
+measure:
+  type: ratio
+  numerator_filters:
+  - field: status
+    operator: eq
+    value: stalled
+  denominator_filters: []
+filters: []
+exclusions:
+- is_test = true
+dimensions:
+- csm_owner
+synonyms:
+- at-risk onboarding rate
+do_not_confuse_with:
+- onboarding_completion_rate
+caveats:
+- A stalled onboarding is not yet a churned customer. Pair with CS health scoring
+  for the full risk picture.
+examples:
+- What was stalled onboarding rate in 2026-Q3?
+clarification_triggers: []
+change_log:
+- version: 1
+  date: '2026-12-31'
+  note: Added in the PLG/usage/deal desk/SE/implementation expansion.

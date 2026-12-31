@@ -1346,7 +1346,9 @@
       "examples": [
         "What was GRR in 2026-Q3 by segment?"
       ],
-      "clarification_triggers": [],
+      "clarification_triggers": [
+        "User says renewal rate without saying whether they mean GRR or the renewal-date cohort."
+      ],
       "change_log": [
         {
           "version": 1,
@@ -1431,7 +1433,9 @@
       "examples": [
         "What was ARR churn rate in 2026-Q3?"
       ],
-      "clarification_triggers": [],
+      "clarification_triggers": [
+        "User says churn rate without logo or ARR."
+      ],
       "change_log": [
         {
           "version": 1,
@@ -1499,6 +1503,1217 @@
           "version": 1,
           "date": "2026-12-30",
           "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "logo_churn_rate",
+      "label": "Logo Churn Rate",
+      "version": 1,
+      "status": "certified",
+      "definition": "Count of subscriptions that churned in the period divided by the count of subscriptions active at period start.",
+      "owner": "CS / Finance / RevOps",
+      "entity": "subscriptions",
+      "date_field": "period_start",
+      "measure": {
+        "type": "logo_churn_rate"
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "owner"
+      ],
+      "synonyms": [
+        "customer churn rate",
+        "account churn rate"
+      ],
+      "do_not_confuse_with": [
+        "arr_churn_rate",
+        "grr"
+      ],
+      "caveats": [
+        "Counts logos, not dollars. A single enterprise churn moves this less than it moves ARR churn rate."
+      ],
+      "examples": [
+        "What was logo churn rate in 2026-Q3?"
+      ],
+      "clarification_triggers": [
+        "User says churn rate without logo or ARR."
+      ],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "gross_renewal_rate_arr",
+      "label": "Gross Renewal Rate (ARR)",
+      "version": 1,
+      "status": "certified",
+      "definition": "Share of ARR up for renewal in the period, keyed by renewal due date, that did not churn at renewal.",
+      "owner": "CS / Finance / RevOps",
+      "entity": "subscriptions",
+      "date_field": "renewal_due_date",
+      "measure": {
+        "type": "ratio",
+        "field": "arr",
+        "numerator_filters": [
+          {
+            "field": "status",
+            "operator": "not_in",
+            "value": [
+              "Churned"
+            ]
+          }
+        ],
+        "denominator_filters": []
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "owner"
+      ],
+      "synonyms": [
+        "renewal rate",
+        "contract renewal rate"
+      ],
+      "do_not_confuse_with": [
+        "grr"
+      ],
+      "caveats": [
+        "Scoped to the renewal_due_date cohort, not the period_start cohort GRR uses. The two will not match and both are correct for their own question."
+      ],
+      "examples": [
+        "What was the gross renewal rate for ARR due to renew in 2026-Q3?"
+      ],
+      "clarification_triggers": [
+        "User says renewal rate without saying whether they mean GRR or the renewal-date cohort."
+      ],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "cac",
+      "label": "Customer Acquisition Cost",
+      "version": 1,
+      "status": "certified",
+      "definition": "Sales and marketing spend in the period divided by new customers acquired in the period.",
+      "owner": "Finance / RevOps",
+      "entity": "financials",
+      "date_field": "period_end_date",
+      "measure": {
+        "type": "field_divide",
+        "numerator_field": "sales_marketing_spend",
+        "denominator_field": "new_customers_count"
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [],
+      "synonyms": [
+        "CAC",
+        "cost per acquisition"
+      ],
+      "do_not_confuse_with": [
+        "ltv_to_cac"
+      ],
+      "caveats": [
+        "Sourced from the finance roll-up (financials.csv), not re-derived from CRM pipeline. Fully loaded S&M spend in v0; some teams split sales-only CAC separately."
+      ],
+      "examples": [
+        "What was CAC in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "ltv_to_cac",
+      "label": "LTV:CAC Ratio",
+      "version": 1,
+      "status": "certified",
+      "definition": "Lifetime value (ARPA times gross margin divided by annual logo churn rate) divided by customer acquisition cost for the period.",
+      "owner": "Finance / RevOps",
+      "entity": "financials",
+      "date_field": "period_end_date",
+      "measure": {
+        "type": "ltv_to_cac"
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [],
+      "synonyms": [
+        "LTV to CAC",
+        "LTV/CAC"
+      ],
+      "do_not_confuse_with": [
+        "cac"
+      ],
+      "caveats": [
+        "Uses the finance roll-up's logo_churn_rate_annual input, which can differ from the CRM-derived logo_churn_rate metric for a single quarter. Reconcile the two before using this in a board deck."
+      ],
+      "examples": [
+        "What was LTV to CAC in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "rule_of_40",
+      "label": "Rule of 40",
+      "version": 1,
+      "status": "certified",
+      "definition": "Year-over-year ARR growth rate plus profit margin (revenue minus total opex, divided by revenue) for the period.",
+      "owner": "Finance / RevOps",
+      "entity": "financials",
+      "date_field": "period_end_date",
+      "measure": {
+        "type": "rule_of_40"
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [],
+      "synonyms": [
+        "Rule of Forty"
+      ],
+      "do_not_confuse_with": [],
+      "caveats": [
+        "Margin here is an operating-expense proxy from financials.csv, not GAAP free cash flow margin. State which margin definition you used when you report this externally."
+      ],
+      "examples": [
+        "What was Rule of 40 in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "pqls",
+      "label": "Product Qualified Leads",
+      "version": 1,
+      "status": "certified",
+      "definition": "Count of trials that reached the product-qualified usage threshold in the period.",
+      "owner": "Product / RevOps",
+      "entity": "trials",
+      "date_field": "pql_date",
+      "measure": {
+        "type": "count"
+      },
+      "filters": [
+        {
+          "field": "pql_date",
+          "operator": "not_empty",
+          "value": true
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "plan_type",
+        "source"
+      ],
+      "synonyms": [
+        "PQLs",
+        "product qualified leads"
+      ],
+      "do_not_confuse_with": [
+        "mqls",
+        "sqls"
+      ],
+      "caveats": [
+        "PQL threshold criteria live in the product analytics tool in real deployments. The synthetic data stores the resulting date only."
+      ],
+      "examples": [
+        "How many PQLs did we generate in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "trial_to_paid_conversion_rate",
+      "label": "Trial to Paid Conversion Rate",
+      "version": 1,
+      "status": "certified",
+      "definition": "Share of trials started in the period that converted to a paid plan.",
+      "owner": "Product / RevOps",
+      "entity": "trials",
+      "date_field": "trial_start_date",
+      "measure": {
+        "type": "ratio",
+        "numerator_filters": [
+          {
+            "field": "converted",
+            "operator": "eq",
+            "value": "true"
+          }
+        ],
+        "denominator_filters": []
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "plan_type",
+        "source"
+      ],
+      "synonyms": [
+        "trial conversion rate",
+        "free to paid conversion"
+      ],
+      "do_not_confuse_with": [
+        "product_activation_rate"
+      ],
+      "caveats": [
+        "Cohort logic by trial start date. Recent cohorts may still convert after this snapshot."
+      ],
+      "examples": [
+        "What was trial to paid conversion rate in 2026-Q3 by plan type?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "product_activation_rate",
+      "label": "Product Activation Rate",
+      "version": 1,
+      "status": "certified",
+      "definition": "Share of trials started in the period that reached the activation milestone.",
+      "owner": "Product / RevOps",
+      "entity": "trials",
+      "date_field": "trial_start_date",
+      "measure": {
+        "type": "ratio",
+        "numerator_filters": [
+          {
+            "field": "activated_date",
+            "operator": "not_empty",
+            "value": true
+          }
+        ],
+        "denominator_filters": []
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "plan_type",
+        "source"
+      ],
+      "synonyms": [
+        "activation rate"
+      ],
+      "do_not_confuse_with": [
+        "trial_to_paid_conversion_rate",
+        "pqls"
+      ],
+      "caveats": [
+        "Activation milestone is product-defined. Document what it means for your product before citing this number externally."
+      ],
+      "examples": [
+        "What was product activation rate in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "self_serve_bookings",
+      "label": "Self-Serve Bookings",
+      "version": 1,
+      "status": "certified",
+      "definition": "Sum of ARR value from self-serve trials that converted to paid in the period, by conversion date.",
+      "owner": "Product / RevOps",
+      "entity": "trials",
+      "date_field": "conversion_date",
+      "measure": {
+        "type": "sum",
+        "field": "arr_value"
+      },
+      "filters": [
+        {
+          "field": "converted",
+          "operator": "eq",
+          "value": "true"
+        },
+        {
+          "field": "plan_type",
+          "operator": "eq",
+          "value": "self_serve"
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "source"
+      ],
+      "synonyms": [
+        "self-serve ARR",
+        "PLG bookings"
+      ],
+      "do_not_confuse_with": [
+        "bookings",
+        "new_arr"
+      ],
+      "caveats": [
+        "Separate from the sales-led bookings metric, which is sourced from opportunities.csv. Do not add the two without checking for double-counted accounts that moved from self-serve to sales-assisted."
+      ],
+      "examples": [
+        "What were self-serve bookings in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "monthly_active_accounts",
+      "label": "Monthly Active Accounts",
+      "version": 1,
+      "status": "certified",
+      "definition": "Count of distinct accounts with a product usage event in the period.",
+      "owner": "Product / RevOps",
+      "entity": "product_usage_events",
+      "date_field": "event_date",
+      "measure": {
+        "type": "distinct_count",
+        "field": "account_id"
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "event_type",
+        "feature"
+      ],
+      "synonyms": [
+        "MAU (accounts)",
+        "active accounts"
+      ],
+      "do_not_confuse_with": [],
+      "caveats": [
+        "Account-level activity, not user-level MAU. A real deployment with per-seat usage should also track distinct users."
+      ],
+      "examples": [
+        "How many monthly active accounts did we have in 2026-Q3?"
+      ],
+      "clarification_triggers": [
+        "User says active users without saying accounts or seats."
+      ],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "consumption_attainment_rate",
+      "label": "Consumption Attainment Rate",
+      "version": 1,
+      "status": "certified",
+      "definition": "Actual usage units divided by committed usage units across accounts with usage-based billing in the period.",
+      "owner": "Finance / Product / RevOps",
+      "entity": "usage_consumption",
+      "date_field": "period_end_date",
+      "measure": {
+        "type": "field_divide",
+        "numerator_field": "actual_units",
+        "denominator_field": "committed_units"
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [],
+      "synonyms": [
+        "usage attainment",
+        "commit attainment"
+      ],
+      "do_not_confuse_with": [
+        "usage_overage_revenue"
+      ],
+      "caveats": [
+        "Aggregate attainment (sum of actual over sum of committed), not an average of per-account ratios. A few large accounts can dominate the number."
+      ],
+      "examples": [
+        "What was consumption attainment rate in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "usage_overage_revenue",
+      "label": "Usage Overage Revenue",
+      "version": 1,
+      "status": "certified",
+      "definition": "Sum of billed overage revenue from accounts that exceeded committed usage in the period.",
+      "owner": "Finance / RevOps",
+      "entity": "usage_consumption",
+      "date_field": "period_end_date",
+      "measure": {
+        "type": "sum",
+        "field": "overage_revenue"
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [],
+      "synonyms": [
+        "overage revenue"
+      ],
+      "do_not_confuse_with": [
+        "consumption_attainment_rate"
+      ],
+      "caveats": [
+        "Billed overage only. Does not include committed-but-unused units, which show up as attainment below 1.0 instead."
+      ],
+      "examples": [
+        "How much usage overage revenue did we bill in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "deal_desk_exception_rate",
+      "label": "Deal Desk Exception Rate",
+      "version": 1,
+      "status": "certified",
+      "definition": "Share of closed-won new business deals in the close period that carried a deal desk exception.",
+      "owner": "Deal Desk / RevOps",
+      "entity": "opportunities",
+      "date_field": "close_date",
+      "measure": {
+        "type": "ratio",
+        "numerator_filters": [
+          {
+            "field": "has_exception",
+            "operator": "eq",
+            "value": "true"
+          },
+          {
+            "field": "stage",
+            "operator": "eq",
+            "value": "Closed Won"
+          }
+        ],
+        "denominator_filters": [
+          {
+            "field": "stage",
+            "operator": "eq",
+            "value": "Closed Won"
+          }
+        ]
+      },
+      "filters": [
+        {
+          "field": "type",
+          "operator": "eq",
+          "value": "new_business"
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "industry",
+        "region",
+        "owner",
+        "source",
+        "type",
+        "stage",
+        "forecast_category"
+      ],
+      "synonyms": [
+        "exception rate",
+        "deal desk override rate"
+      ],
+      "do_not_confuse_with": [
+        "discount_depth_avg",
+        "non_standard_terms_rate"
+      ],
+      "caveats": [
+        "An exception can be a discount, non-standard terms, a multi-year structure, or a custom MSA. See non_standard_terms_rate to isolate the non-discount share."
+      ],
+      "examples": [
+        "What was deal desk exception rate in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "discount_depth_avg",
+      "label": "Average Discount Depth",
+      "version": 1,
+      "status": "certified",
+      "definition": "Average discount percentage on closed-won deals in the close period.",
+      "owner": "Deal Desk / RevOps",
+      "entity": "opportunities",
+      "date_field": "close_date",
+      "measure": {
+        "type": "average",
+        "field": "discount_pct"
+      },
+      "filters": [
+        {
+          "field": "stage",
+          "operator": "eq",
+          "value": "Closed Won"
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "industry",
+        "region",
+        "owner",
+        "source",
+        "type",
+        "stage",
+        "forecast_category"
+      ],
+      "synonyms": [
+        "average discount",
+        "discount depth"
+      ],
+      "do_not_confuse_with": [
+        "deal_desk_exception_rate"
+      ],
+      "caveats": [
+        "Mean discount across all closed-won deals, including deals with zero discount. Ask for the discounted-deals-only average separately if that is what you need."
+      ],
+      "examples": [
+        "What was average discount depth in 2026-Q3 by segment?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "deal_desk_cycle_time_days",
+      "label": "Deal Desk Cycle Time",
+      "version": 1,
+      "status": "certified",
+      "definition": "Average days from exception request to approval for approved deal desk exceptions in the period.",
+      "owner": "Deal Desk / RevOps",
+      "entity": "deal_exceptions",
+      "date_field": "approved_date",
+      "measure": {
+        "type": "days_between_average",
+        "start_field": "requested_date",
+        "end_field": "approved_date"
+      },
+      "filters": [
+        {
+          "field": "status",
+          "operator": "eq",
+          "value": "approved"
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "type"
+      ],
+      "synonyms": [
+        "exception approval time",
+        "deal desk SLA"
+      ],
+      "do_not_confuse_with": [],
+      "caveats": [
+        "Approved exceptions only. Rejected and pending requests are not included in the cycle time average."
+      ],
+      "examples": [
+        "What was deal desk cycle time in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "non_standard_terms_rate",
+      "label": "Non-Standard Terms Rate",
+      "version": 1,
+      "status": "certified",
+      "definition": "Share of deal desk exceptions in the period that are not a simple discount (non-standard terms, multi-year, or custom MSA).",
+      "owner": "Deal Desk / Legal / RevOps",
+      "entity": "deal_exceptions",
+      "date_field": "requested_date",
+      "measure": {
+        "type": "ratio",
+        "numerator_filters": [
+          {
+            "field": "type",
+            "operator": "not_in",
+            "value": [
+              "discount"
+            ]
+          }
+        ],
+        "denominator_filters": []
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "type"
+      ],
+      "synonyms": [
+        "legal exception rate"
+      ],
+      "do_not_confuse_with": [
+        "deal_desk_exception_rate"
+      ],
+      "caveats": [
+        "Share of exceptions, not share of all closed-won deals. Pair with deal_desk_exception_rate for the full picture."
+      ],
+      "examples": [
+        "What share of deal desk exceptions in 2026-Q3 were non-standard terms?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "poc_win_rate",
+      "label": "POC Win Rate",
+      "version": 1,
+      "status": "certified",
+      "definition": "Closed-won POC engagements divided by closed-won plus closed-lost POC engagements that ended in the period.",
+      "owner": "Sales Engineering / RevOps",
+      "entity": "se_engagements",
+      "date_field": "end_date",
+      "measure": {
+        "type": "ratio",
+        "numerator_filters": [
+          {
+            "field": "outcome",
+            "operator": "eq",
+            "value": "won"
+          }
+        ],
+        "denominator_filters": [
+          {
+            "field": "outcome",
+            "operator": "in",
+            "value": [
+              "won",
+              "lost"
+            ]
+          }
+        ]
+      },
+      "filters": [
+        {
+          "field": "type",
+          "operator": "eq",
+          "value": "poc"
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "type",
+        "se_owner"
+      ],
+      "synonyms": [
+        "POC win rate",
+        "proof of concept win rate"
+      ],
+      "do_not_confuse_with": [
+        "technical_validation_completion_rate",
+        "win_rate_count"
+      ],
+      "caveats": [
+        "Engagements still in progress or no-decision are excluded from this ratio, not counted as losses."
+      ],
+      "examples": [
+        "What was POC win rate in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "technical_validation_completion_rate",
+      "label": "Technical Validation Completion Rate",
+      "version": 1,
+      "status": "certified",
+      "definition": "Share of POC, POV, and technical validation engagements started in the period that reached an end date.",
+      "owner": "Sales Engineering / RevOps",
+      "entity": "se_engagements",
+      "date_field": "start_date",
+      "measure": {
+        "type": "ratio",
+        "numerator_filters": [
+          {
+            "field": "end_date",
+            "operator": "not_empty",
+            "value": true
+          }
+        ],
+        "denominator_filters": []
+      },
+      "filters": [
+        {
+          "field": "type",
+          "operator": "in",
+          "value": [
+            "poc",
+            "pov",
+            "technical_validation"
+          ]
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "type",
+        "se_owner"
+      ],
+      "synonyms": [
+        "technical validation rate",
+        "SE completion rate"
+      ],
+      "do_not_confuse_with": [
+        "poc_win_rate"
+      ],
+      "caveats": [
+        "Completion means the engagement closed out, not that it was won. Pair with poc_win_rate for outcome."
+      ],
+      "examples": [
+        "What was technical validation completion rate in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "se_attach_rate",
+      "label": "SE Attach Rate",
+      "version": 1,
+      "status": "certified",
+      "definition": "Share of new business and expansion opportunities created in the period with a sales engineering engagement.",
+      "owner": "Sales Engineering / RevOps",
+      "entity": "opportunities",
+      "date_field": "created_date",
+      "measure": {
+        "type": "ratio",
+        "numerator_filters": [
+          {
+            "field": "is_se_engaged",
+            "operator": "eq",
+            "value": "true"
+          }
+        ],
+        "denominator_filters": []
+      },
+      "filters": [
+        {
+          "field": "type",
+          "operator": "in",
+          "value": [
+            "new_business",
+            "expansion"
+          ]
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "industry",
+        "region",
+        "owner",
+        "source",
+        "type",
+        "stage",
+        "forecast_category"
+      ],
+      "synonyms": [
+        "SE engagement rate",
+        "solutions engineering attach rate"
+      ],
+      "do_not_confuse_with": [],
+      "caveats": [
+        "Flag is set at a deal-amount threshold in the synthetic data. Replace with your actual SE engagement criteria."
+      ],
+      "examples": [
+        "What was SE attach rate in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "avg_se_cycle_days",
+      "label": "Average SE Engagement Length",
+      "version": 1,
+      "status": "certified",
+      "definition": "Average days from start to end for completed POC and POV engagements that started in the period.",
+      "owner": "Sales Engineering / RevOps",
+      "entity": "se_engagements",
+      "date_field": "start_date",
+      "measure": {
+        "type": "days_between_average",
+        "start_field": "start_date",
+        "end_field": "end_date"
+      },
+      "filters": [
+        {
+          "field": "type",
+          "operator": "in",
+          "value": [
+            "poc",
+            "pov"
+          ]
+        },
+        {
+          "field": "end_date",
+          "operator": "not_empty",
+          "value": true
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "type",
+        "se_owner"
+      ],
+      "synonyms": [
+        "POC length",
+        "SE cycle time"
+      ],
+      "do_not_confuse_with": [
+        "sales_cycle_days"
+      ],
+      "caveats": [
+        "Engagements without an end date are excluded, not treated as zero days."
+      ],
+      "examples": [
+        "What was average SE engagement length in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "time_to_first_value_days",
+      "label": "Time to First Value",
+      "version": 1,
+      "status": "certified",
+      "definition": "Average days from onboarding kickoff to go-live for onboardings that went live, by go-live date.",
+      "owner": "Implementation / CS / RevOps",
+      "entity": "onboarding",
+      "date_field": "go_live_date",
+      "measure": {
+        "type": "days_between_average",
+        "start_field": "kickoff_date",
+        "end_field": "go_live_date"
+      },
+      "filters": [
+        {
+          "field": "status",
+          "operator": "eq",
+          "value": "live"
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "csm_owner",
+        "status"
+      ],
+      "synonyms": [
+        "time to value",
+        "TTFV",
+        "time to go-live"
+      ],
+      "do_not_confuse_with": [
+        "onboarding_completion_rate"
+      ],
+      "caveats": [
+        "Stalled and in-progress onboardings are excluded from the average, not counted as zero or infinite days."
+      ],
+      "examples": [
+        "What was time to first value in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "onboarding_completion_rate",
+      "label": "Onboarding Completion Rate",
+      "version": 1,
+      "status": "certified",
+      "definition": "Share of onboardings kicked off in the period that reached live status.",
+      "owner": "Implementation / CS / RevOps",
+      "entity": "onboarding",
+      "date_field": "kickoff_date",
+      "measure": {
+        "type": "ratio",
+        "numerator_filters": [
+          {
+            "field": "status",
+            "operator": "eq",
+            "value": "live"
+          }
+        ],
+        "denominator_filters": []
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "csm_owner"
+      ],
+      "synonyms": [
+        "onboarding success rate",
+        "go-live rate"
+      ],
+      "do_not_confuse_with": [
+        "time_to_first_value_days",
+        "stalled_onboarding_rate"
+      ],
+      "caveats": [
+        "Cohort by kickoff date. Recent cohorts may still go live after this snapshot."
+      ],
+      "examples": [
+        "What was onboarding completion rate in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "services_attach_rate",
+      "label": "Services Attach Rate",
+      "version": 1,
+      "status": "certified",
+      "definition": "Share of onboardings kicked off in the period with professional services attached.",
+      "owner": "Implementation / RevOps",
+      "entity": "onboarding",
+      "date_field": "kickoff_date",
+      "measure": {
+        "type": "ratio",
+        "numerator_filters": [
+          {
+            "field": "services_attached",
+            "operator": "eq",
+            "value": "true"
+          }
+        ],
+        "denominator_filters": []
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "csm_owner"
+      ],
+      "synonyms": [
+        "PS attach rate",
+        "professional services attach rate"
+      ],
+      "do_not_confuse_with": [],
+      "caveats": [
+        "Attach means services were sold alongside the subscription, not that services work is complete."
+      ],
+      "examples": [
+        "What was services attach rate in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
+        }
+      ]
+    },
+    {
+      "name": "stalled_onboarding_rate",
+      "label": "Stalled Onboarding Rate",
+      "version": 1,
+      "status": "certified",
+      "definition": "Share of onboardings kicked off in the period that stalled before going live.",
+      "owner": "Implementation / CS / RevOps",
+      "entity": "onboarding",
+      "date_field": "kickoff_date",
+      "measure": {
+        "type": "ratio",
+        "numerator_filters": [
+          {
+            "field": "status",
+            "operator": "eq",
+            "value": "stalled"
+          }
+        ],
+        "denominator_filters": []
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "csm_owner"
+      ],
+      "synonyms": [
+        "at-risk onboarding rate"
+      ],
+      "do_not_confuse_with": [
+        "onboarding_completion_rate"
+      ],
+      "caveats": [
+        "A stalled onboarding is not yet a churned customer. Pair with CS health scoring for the full risk picture."
+      ],
+      "examples": [
+        "What was stalled onboarding rate in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-31",
+          "note": "Added in the PLG/usage/deal desk/SE/implementation expansion."
         }
       ]
     }

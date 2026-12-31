@@ -1,0 +1,1 @@
+Cases to add here: a POC with a recorded loss correctly reported as a loss and not softened, and an opportunity flagged as SE-engaged with no matching engagement row correctly surfaced as a hygiene gap.

@@ -1,0 +1,24 @@
+exception_id,opportunity_id,account_id,type,discount_pct,requested_date,approved_date,approver,status,is_test
+exc_001,opp_001,acct_001,multi_year,0,2026-01-23,2026-01-29,VP Sales,approved,false
+exc_002,opp_006,acct_006,multi_year,0,2026-02-18,2026-02-21,Jeff RevOps Lead,approved,false
+exc_003,opp_009,acct_009,custom_msa,0,2026-03-17,2026-03-18,Jeff RevOps Lead,approved,false
+exc_004,opp_011,acct_011,multi_year,0,2026-03-26,2026-03-29,VP Sales,approved,false
+exc_005,opp_015,acct_015,custom_msa,0,2026-04-15,2026-04-16,VP Sales,approved,false
+exc_006,opp_018,acct_018,non_standard_terms,0,2026-05-05,2026-05-06,Jeff RevOps Lead,approved,false
+exc_007,opp_019,acct_019,custom_msa,0,2026-05-08,,Jeff RevOps Lead,rejected,false
+exc_008,opp_021,acct_021,multi_year,0,2026-05-23,2026-05-29,VP Sales,approved,false
+exc_009,opp_025,acct_025,multi_year,0,2026-06-21,2026-06-22,VP Sales,approved,false
+exc_010,opp_045,acct_045,discount,17,2026-10-14,2026-10-15,VP Sales,approved,false
+exc_011,opp_049,acct_001,multi_year,0,2026-11-10,2026-11-15,Jeff RevOps Lead,approved,false
+exc_012,opp_051,acct_003,discount,0,2026-11-15,2026-11-18,Deal Desk Manager,approved,false
+exc_013,opp_057,acct_009,multi_year,0,2026-12-30,2027-01-03,Deal Desk Manager,approved,false
+exc_014,opp_060,acct_012,non_standard_terms,0,2027-01-12,2027-01-17,Deal Desk Manager,approved,false
+exc_015,opp_081,acct_033,discount,6,2026-03-15,2026-03-20,Deal Desk Manager,approved,false
+exc_016,opp_083,acct_035,discount,4,2026-03-30,2026-04-05,VP Sales,approved,false
+exc_017,opp_087,acct_039,non_standard_terms,0,2026-04-25,2026-04-30,Jeff RevOps Lead,approved,false
+exc_018,opp_090,acct_042,multi_year,0,2026-05-09,2026-05-10,VP Sales,approved,false
+exc_019,opp_096,acct_048,multi_year,0,2026-06-21,2026-06-25,Jeff RevOps Lead,approved,false
+exc_020,opp_105,acct_009,discount,0,2026-08-09,2026-08-10,Jeff RevOps Lead,approved,false
+exc_021,opp_113,acct_017,multi_year,0,2026-09-28,,Jeff RevOps Lead,rejected,false
+exc_022,opp_126,acct_030,custom_msa,0,2026-12-13,,Deal Desk Manager,rejected,false
+exc_test,opp_test,acct_test,discount,50,2026-10-20,2026-10-21,Deal Desk Manager,approved,true

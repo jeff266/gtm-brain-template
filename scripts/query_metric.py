@@ -188,6 +188,50 @@ def compute(metric, period, group_by=None):
                 close=dval(r,"close_date"); last=dval(r,"last_activity_at")
                 if close and last and (close-last).days>14: stale+=1
             values[key]=(stale/len(grp)) if grp else 0
+    elif mtype=="distinct_count":
+        scoped=in_period(base, metric["date_field"], start, end); evidence_rows=scoped
+        for key, grp in group_rows(scoped,group_by).items():
+            values[key]=len({r.get(measure["field"],"") for r in grp if r.get(measure["field"],"")})
+    elif mtype=="field_divide":
+        scoped=in_period(base, metric["date_field"], start, end); evidence_rows=scoped
+        for key, grp in group_rows(scoped,group_by).items():
+            num_sum=sum(num(r,measure["numerator_field"]) for r in grp)
+            den_sum=sum(num(r,measure["denominator_field"]) for r in grp)
+            values[key]=(num_sum/den_sum) if den_sum else 0
+    elif mtype=="logo_churn_rate":
+        starts=starting_arr(start,group_by)
+        churn_events=in_period(enriched("subscription_events"),"event_date",start,end)
+        churn_events=[r for r in churn_events if r.get("type")=="churn"]
+        evidence_rows=churn_events
+        churn_by_key=group_rows(churn_events,group_by)
+        keys=set(starts)|set(churn_by_key)
+        for key in sorted(keys):
+            start_count=len(starts.get(key,[]))
+            churn_count=len(churn_by_key.get(key,[]))
+            values[key]=(churn_count/start_count) if start_count else 0
+    elif mtype=="ltv_to_cac":
+        scoped=in_period(base, metric["date_field"], start, end); evidence_rows=scoped
+        for key, grp in group_rows(scoped,group_by).items():
+            if not grp: values[key]=0; continue
+            revenue=sum(num(r,"revenue") for r in grp)
+            customers=sum(num(r,"customer_count_total") for r in grp)
+            margin=sum(num(r,"gross_margin_pct") for r in grp)/len(grp)
+            churn=sum(num(r,"logo_churn_rate_annual") for r in grp)/len(grp)
+            sm_spend=sum(num(r,"sales_marketing_spend") for r in grp)
+            new_custs=sum(num(r,"new_customers_count") for r in grp)
+            arpa=(revenue/customers) if customers else 0
+            ltv=(arpa*margin/churn) if churn else 0
+            cac=(sm_spend/new_custs) if new_custs else 0
+            values[key]=(ltv/cac) if cac else 0
+    elif mtype=="rule_of_40":
+        scoped=in_period(base, metric["date_field"], start, end); evidence_rows=scoped
+        for key, grp in group_rows(scoped,group_by).items():
+            if not grp: values[key]=0; continue
+            growth=sum(num(r,"arr_growth_rate_yoy") for r in grp)/len(grp)
+            revenue=sum(num(r,"revenue") for r in grp)
+            opex=sum(num(r,"opex_total") for r in grp)
+            margin=((revenue-opex)/revenue) if revenue else 0
+            values[key]=growth+margin
     else:
         raise ValueError(f"Unsupported measure type {mtype}")
     if not values: values={"all":0}

@@ -1,0 +1,35 @@
+name: deal_desk_cycle_time_days
+label: Deal Desk Cycle Time
+version: 1
+status: certified
+definition: Average days from exception request to approval for approved deal desk
+  exceptions in the period.
+owner: Deal Desk / RevOps
+entity: deal_exceptions
+date_field: approved_date
+measure:
+  type: days_between_average
+  start_field: requested_date
+  end_field: approved_date
+filters:
+- field: status
+  operator: eq
+  value: approved
+exclusions:
+- is_test = true
+dimensions:
+- type
+synonyms:
+- exception approval time
+- deal desk SLA
+do_not_confuse_with: []
+caveats:
+- Approved exceptions only. Rejected and pending requests are not included in the
+  cycle time average.
+examples:
+- What was deal desk cycle time in 2026-Q3?
+clarification_triggers: []
+change_log:
+- version: 1
+  date: '2026-12-31'
+  note: Added in the PLG/usage/deal desk/SE/implementation expansion.

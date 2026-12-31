@@ -1,0 +1,32 @@
+name: monthly_active_accounts
+label: Monthly Active Accounts
+version: 1
+status: certified
+definition: Count of distinct accounts with a product usage event in the period.
+owner: Product / RevOps
+entity: product_usage_events
+date_field: event_date
+measure:
+  type: distinct_count
+  field: account_id
+filters: []
+exclusions:
+- is_test = true
+dimensions:
+- event_type
+- feature
+synonyms:
+- MAU (accounts)
+- active accounts
+do_not_confuse_with: []
+caveats:
+- Account-level activity, not user-level MAU. A real deployment with per-seat usage
+  should also track distinct users.
+examples:
+- How many monthly active accounts did we have in 2026-Q3?
+clarification_triggers:
+- User says active users without saying accounts or seats.
+change_log:
+- version: 1
+  date: '2026-12-31'
+  note: Added in the PLG/usage/deal desk/SE/implementation expansion.

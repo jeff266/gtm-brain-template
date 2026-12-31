@@ -1,0 +1,9 @@
+owner: Deal Desk
+grain: one row per deal desk exception request
+primary_key: exception_id
+required_fields: [exception_id, opportunity_id, account_id, type, discount_pct, requested_date, approved_date, approver, status, is_test]
+allowed_values:
+  type: [discount, non_standard_terms, multi_year, custom_msa]
+  status: [approved, rejected]
+ai_use: deal desk exception rate, discount depth, deal desk cycle time, non-standard terms rate
+breaking_change_policy: pull request plus Deal Desk approval

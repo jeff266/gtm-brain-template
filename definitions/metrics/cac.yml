@@ -1,0 +1,32 @@
+name: cac
+label: Customer Acquisition Cost
+version: 1
+status: certified
+definition: Sales and marketing spend in the period divided by new customers acquired
+  in the period.
+owner: Finance / RevOps
+entity: financials
+date_field: period_end_date
+measure:
+  type: field_divide
+  numerator_field: sales_marketing_spend
+  denominator_field: new_customers_count
+filters: []
+exclusions:
+- is_test = true
+dimensions: []
+synonyms:
+- CAC
+- cost per acquisition
+do_not_confuse_with:
+- ltv_to_cac
+caveats:
+- Sourced from the finance roll-up (financials.csv), not re-derived from CRM pipeline.
+  Fully loaded S&M spend in v0; some teams split sales-only CAC separately.
+examples:
+- What was CAC in 2026-Q3?
+clarification_triggers: []
+change_log:
+- version: 1
+  date: '2026-12-31'
+  note: Added in the PLG/usage/deal desk/SE/implementation expansion.

@@ -1,0 +1,32 @@
+name: consumption_attainment_rate
+label: Consumption Attainment Rate
+version: 1
+status: certified
+definition: Actual usage units divided by committed usage units across accounts with
+  usage-based billing in the period.
+owner: Finance / Product / RevOps
+entity: usage_consumption
+date_field: period_end_date
+measure:
+  type: field_divide
+  numerator_field: actual_units
+  denominator_field: committed_units
+filters: []
+exclusions:
+- is_test = true
+dimensions: []
+synonyms:
+- usage attainment
+- commit attainment
+do_not_confuse_with:
+- usage_overage_revenue
+caveats:
+- Aggregate attainment (sum of actual over sum of committed), not an average of per-account
+  ratios. A few large accounts can dominate the number.
+examples:
+- What was consumption attainment rate in 2026-Q3?
+clarification_triggers: []
+change_log:
+- version: 1
+  date: '2026-12-31'
+  note: Added in the PLG/usage/deal desk/SE/implementation expansion.

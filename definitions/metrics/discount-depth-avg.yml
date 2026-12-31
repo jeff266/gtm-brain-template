@@ -1,0 +1,41 @@
+name: discount_depth_avg
+label: Average Discount Depth
+version: 1
+status: certified
+definition: Average discount percentage on closed-won deals in the close period.
+owner: Deal Desk / RevOps
+entity: opportunities
+date_field: close_date
+measure:
+  type: average
+  field: discount_pct
+filters:
+- field: stage
+  operator: eq
+  value: Closed Won
+exclusions:
+- is_test = true
+dimensions:
+- segment
+- industry
+- region
+- owner
+- source
+- type
+- stage
+- forecast_category
+synonyms:
+- average discount
+- discount depth
+do_not_confuse_with:
+- deal_desk_exception_rate
+caveats:
+- Mean discount across all closed-won deals, including deals with zero discount. Ask
+  for the discounted-deals-only average separately if that is what you need.
+examples:
+- What was average discount depth in 2026-Q3 by segment?
+clarification_triggers: []
+change_log:
+- version: 1
+  date: '2026-12-31'
+  note: Added in the PLG/usage/deal desk/SE/implementation expansion.

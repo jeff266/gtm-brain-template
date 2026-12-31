@@ -1,8 +1,9 @@
 owner: Finance / RevOps
 grain: one row per ARR movement event
 primary_key: event_id
-required_fields: [event_id, account_id, segment, owner, event_date, type, arr_delta, is_test]
+required_fields: [event_id, account_id, segment, owner, event_date, type, arr_delta, motion, is_test]
 allowed_values:
   type: [new, expansion, contraction, churn]
-ai_use: ARR waterfall, net new ARR, retention movements
+  motion: [sales_assisted, self_serve]
+ai_use: ARR waterfall, net new ARR, retention movements, self-serve vs. sales-assisted split
 breaking_change_policy: pull request plus Finance approval

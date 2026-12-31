@@ -1,0 +1,41 @@
+name: gross_renewal_rate_arr
+label: Gross Renewal Rate (ARR)
+version: 1
+status: certified
+definition: Share of ARR up for renewal in the period, keyed by renewal due date,
+  that did not churn at renewal.
+owner: CS / Finance / RevOps
+entity: subscriptions
+date_field: renewal_due_date
+measure:
+  type: ratio
+  field: arr
+  numerator_filters:
+  - field: status
+    operator: not_in
+    value:
+    - Churned
+  denominator_filters: []
+filters: []
+exclusions:
+- is_test = true
+dimensions:
+- segment
+- owner
+synonyms:
+- renewal rate
+- contract renewal rate
+do_not_confuse_with:
+- grr
+caveats:
+- Scoped to the renewal_due_date cohort, not the period_start cohort GRR uses. The
+  two will not match and both are correct for their own question.
+examples:
+- What was the gross renewal rate for ARR due to renew in 2026-Q3?
+clarification_triggers:
+- User says renewal rate without saying whether they mean GRR or the renewal-date
+  cohort.
+change_log:
+- version: 1
+  date: '2026-12-31'
+  note: Added in the PLG/usage/deal desk/SE/implementation expansion.

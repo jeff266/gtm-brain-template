@@ -12,10 +12,10 @@ This repo makes the choice visible.
 
 - `START-HERE.md` for the student path
 - `context/` for company, ICP, positioning, offers, competitors, objections, proof, and systems
-- `definitions/` for metric definitions, lifecycle rules, and stage rules
+- `definitions/` for metric definitions, lifecycle rules, and stage rules — sales-led funnel, PLG/usage-based motions, deal desk, sales engineering, implementation, and efficiency metrics (CAC, LTV:CAC, Rule of 40)
 - `semantic/` for entities, dimensions, and the governed menu
 - `skills/` for repeatable GTM jobs
-- `playbooks/` for routing, SLAs, approvals, data hygiene, and change management
+- `playbooks/` for routing, SLAs, approvals, data hygiene, change management, deal desk, sales engineering, and implementation
 - `contracts/` for synthetic data contracts
 - `examples/fictional-company/` for Northstar Ops, a fictional B2B SaaS company with synthetic data
 - `scripts/query_metric.py` for governed metric queries over synthetic CSV files

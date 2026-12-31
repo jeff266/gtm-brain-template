@@ -1,0 +1,36 @@
+name: product_activation_rate
+label: Product Activation Rate
+version: 1
+status: certified
+definition: Share of trials started in the period that reached the activation milestone.
+owner: Product / RevOps
+entity: trials
+date_field: trial_start_date
+measure:
+  type: ratio
+  numerator_filters:
+  - field: activated_date
+    operator: not_empty
+    value: true
+  denominator_filters: []
+filters: []
+exclusions:
+- is_test = true
+dimensions:
+- plan_type
+- source
+synonyms:
+- activation rate
+do_not_confuse_with:
+- trial_to_paid_conversion_rate
+- pqls
+caveats:
+- Activation milestone is product-defined. Document what it means for your product
+  before citing this number externally.
+examples:
+- What was product activation rate in 2026-Q3?
+clarification_triggers: []
+change_log:
+- version: 1
+  date: '2026-12-31'
+  note: Added in the PLG/usage/deal desk/SE/implementation expansion.

@@ -1,0 +1,35 @@
+name: services_attach_rate
+label: Services Attach Rate
+version: 1
+status: certified
+definition: Share of onboardings kicked off in the period with professional services
+  attached.
+owner: Implementation / RevOps
+entity: onboarding
+date_field: kickoff_date
+measure:
+  type: ratio
+  numerator_filters:
+  - field: services_attached
+    operator: eq
+    value: 'true'
+  denominator_filters: []
+filters: []
+exclusions:
+- is_test = true
+dimensions:
+- csm_owner
+synonyms:
+- PS attach rate
+- professional services attach rate
+do_not_confuse_with: []
+caveats:
+- Attach means services were sold alongside the subscription, not that services work
+  is complete.
+examples:
+- What was services attach rate in 2026-Q3?
+clarification_triggers: []
+change_log:
+- version: 1
+  date: '2026-12-31'
+  note: Added in the PLG/usage/deal desk/SE/implementation expansion.
