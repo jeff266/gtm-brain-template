@@ -1,0 +1,35 @@
+name: "expansion_arr"
+label: "Expansion ARR"
+version: 1
+status: "certified"
+definition: "Positive ARR movement from existing customers in the period."
+owner: "Finance / RevOps / CS"
+entity: "subscription_events"
+date_field: "event_date"
+measure:
+  type: "sum"
+  field: "arr_delta"
+filters:
+  - field: "type"
+    operator: "eq"
+    value: "expansion"
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "owner"
+synonyms:
+  - "upsell ARR"
+  - "cross-sell ARR"
+do_not_confuse_with:
+  - "new_arr"
+  - "net_new_arr"
+caveats:
+  - "Renewal at flat ARR stays out."
+examples:
+  - "How much expansion ARR landed in 2026-Q3?"
+clarification_triggers: []
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

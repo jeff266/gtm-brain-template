@@ -1,0 +1,35 @@
+name: "new_arr"
+label: "New ARR"
+version: 1
+status: "certified"
+definition: "ARR added from first subscriptions with effective date in the period."
+owner: "Finance / RevOps"
+entity: "subscription_events"
+date_field: "event_date"
+measure:
+  type: "sum"
+  field: "arr_delta"
+filters:
+  - field: "type"
+    operator: "eq"
+    value: "new"
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "owner"
+synonyms:
+  - "new logo ARR"
+do_not_confuse_with:
+  - "net_new_arr"
+  - "bookings"
+caveats:
+  - "Effective date controls the period."
+examples:
+  - "How much new ARR landed in 2026-Q3?"
+clarification_triggers:
+  - "User says ARR without ending, new, or net new."
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

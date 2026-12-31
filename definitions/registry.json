@@ -1,0 +1,1506 @@
+{
+  "version": 1,
+  "company": "Northstar Ops (fictional)",
+  "metrics": [
+    {
+      "name": "pipeline_created",
+      "label": "Pipeline Created",
+      "version": 1,
+      "status": "certified",
+      "definition": "Sum of new business opportunity amount for deals created in the period.",
+      "owner": "RevOps",
+      "entity": "opportunities",
+      "date_field": "created_date",
+      "measure": {
+        "type": "sum",
+        "field": "amount"
+      },
+      "filters": [
+        {
+          "field": "type",
+          "operator": "eq",
+          "value": "new_business"
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "industry",
+        "region",
+        "owner",
+        "source",
+        "type",
+        "stage",
+        "forecast_category"
+      ],
+      "synonyms": [
+        "created pipeline",
+        "new pipeline created"
+      ],
+      "do_not_confuse_with": [
+        "qualified_pipeline",
+        "open_qualified_pipeline"
+      ],
+      "caveats": [
+        "Creation date controls the period. Qualification can happen later."
+      ],
+      "examples": [
+        "How much pipeline did we create in 2026-Q3 by segment?"
+      ],
+      "clarification_triggers": [
+        "User says pipeline without created, qualified, or open."
+      ],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "qualified_pipeline",
+      "label": "Qualified Pipeline",
+      "version": 1,
+      "status": "certified",
+      "definition": "Sum of new business opportunity amount for deals that reached qualification in the period and have a qualification reason.",
+      "owner": "RevOps",
+      "entity": "opportunities",
+      "date_field": "qualified_date",
+      "measure": {
+        "type": "sum",
+        "field": "amount"
+      },
+      "filters": [
+        {
+          "field": "type",
+          "operator": "eq",
+          "value": "new_business"
+        },
+        {
+          "field": "qualification_reason",
+          "operator": "not_empty",
+          "value": true
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "industry",
+        "region",
+        "owner",
+        "source",
+        "type",
+        "stage",
+        "forecast_category"
+      ],
+      "synonyms": [
+        "qualified pipeline created",
+        "SQO pipeline value"
+      ],
+      "do_not_confuse_with": [
+        "pipeline_created",
+        "open_qualified_pipeline"
+      ],
+      "caveats": [
+        "Qualified date controls the period. Expansion and renewal deals stay out."
+      ],
+      "examples": [
+        "What was qualified pipeline in 2026-Q3 by segment?"
+      ],
+      "clarification_triggers": [
+        "User says pipeline without created, qualified, or open."
+      ],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "open_qualified_pipeline",
+      "label": "Open Qualified Pipeline",
+      "version": 1,
+      "status": "certified",
+      "definition": "Sum of open qualified new business and expansion deal amount with close date in the selected period, measured as a snapshot of the synthetic data.",
+      "owner": "RevOps",
+      "entity": "opportunities",
+      "date_field": "close_date",
+      "measure": {
+        "type": "sum",
+        "field": "amount"
+      },
+      "filters": [
+        {
+          "field": "stage",
+          "operator": "not_in",
+          "value": [
+            "Closed Won",
+            "Closed Lost"
+          ]
+        },
+        {
+          "field": "qualification_reason",
+          "operator": "not_empty",
+          "value": true
+        },
+        {
+          "field": "type",
+          "operator": "in",
+          "value": [
+            "new_business",
+            "expansion"
+          ]
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "industry",
+        "region",
+        "owner",
+        "source",
+        "type",
+        "stage",
+        "forecast_category"
+      ],
+      "synonyms": [
+        "open SQO pipeline",
+        "qualified open pipeline"
+      ],
+      "do_not_confuse_with": [
+        "qualified_pipeline",
+        "pipeline_created"
+      ],
+      "caveats": [
+        "State the snapshot assumption. The synthetic file has one current stage per deal."
+      ],
+      "examples": [
+        "How much open qualified pipeline closes in 2026-Q4 by owner?"
+      ],
+      "clarification_triggers": [
+        "User says pipeline without created, qualified, or open."
+      ],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "sqos",
+      "label": "SQOs",
+      "version": 1,
+      "status": "certified",
+      "definition": "Count of new business and expansion deals that reached qualification in the period.",
+      "owner": "Sales / RevOps",
+      "entity": "opportunities",
+      "date_field": "qualified_date",
+      "measure": {
+        "type": "count"
+      },
+      "filters": [
+        {
+          "field": "type",
+          "operator": "in",
+          "value": [
+            "new_business",
+            "expansion"
+          ]
+        },
+        {
+          "field": "qualification_reason",
+          "operator": "not_empty",
+          "value": true
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "industry",
+        "region",
+        "owner",
+        "source",
+        "type",
+        "stage",
+        "forecast_category"
+      ],
+      "synonyms": [
+        "sales qualified opportunities",
+        "qualified opportunities"
+      ],
+      "do_not_confuse_with": [
+        "sqls",
+        "pipeline_created"
+      ],
+      "caveats": [
+        "Count deals once. Renewals stay out."
+      ],
+      "examples": [
+        "How many SQOs did we create in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "win_rate_count",
+      "label": "Win Rate (Deal Count)",
+      "version": 1,
+      "status": "certified",
+      "definition": "Closed won new business deals divided by closed won plus closed lost new business deals in the close period.",
+      "owner": "RevOps",
+      "entity": "opportunities",
+      "date_field": "close_date",
+      "measure": {
+        "type": "ratio",
+        "numerator_filters": [
+          {
+            "field": "stage",
+            "operator": "eq",
+            "value": "Closed Won"
+          }
+        ],
+        "denominator_filters": [
+          {
+            "field": "stage",
+            "operator": "in",
+            "value": [
+              "Closed Won",
+              "Closed Lost"
+            ]
+          }
+        ]
+      },
+      "filters": [
+        {
+          "field": "type",
+          "operator": "eq",
+          "value": "new_business"
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "industry",
+        "region",
+        "owner",
+        "source",
+        "type",
+        "stage",
+        "forecast_category"
+      ],
+      "synonyms": [
+        "win rate",
+        "close rate"
+      ],
+      "do_not_confuse_with": [
+        "win_rate_amount"
+      ],
+      "caveats": [
+        "No-decision losses count as closed lost in this fictional definition. Say so when it matters."
+      ],
+      "examples": [
+        "What was win rate in 2026-Q3 by segment?"
+      ],
+      "clarification_triggers": [
+        "User says win rate without count or amount."
+      ],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "win_rate_amount",
+      "label": "Win Rate (Amount)",
+      "version": 1,
+      "status": "certified",
+      "definition": "Closed won new business amount divided by closed won plus closed lost new business amount in the close period.",
+      "owner": "RevOps",
+      "entity": "opportunities",
+      "date_field": "close_date",
+      "measure": {
+        "type": "ratio",
+        "field": "amount",
+        "numerator_filters": [
+          {
+            "field": "stage",
+            "operator": "eq",
+            "value": "Closed Won"
+          }
+        ],
+        "denominator_filters": [
+          {
+            "field": "stage",
+            "operator": "in",
+            "value": [
+              "Closed Won",
+              "Closed Lost"
+            ]
+          }
+        ]
+      },
+      "filters": [
+        {
+          "field": "type",
+          "operator": "eq",
+          "value": "new_business"
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "industry",
+        "region",
+        "owner",
+        "source",
+        "type",
+        "stage",
+        "forecast_category"
+      ],
+      "synonyms": [
+        "dollar win rate",
+        "amount-weighted win rate"
+      ],
+      "do_not_confuse_with": [
+        "win_rate_count"
+      ],
+      "caveats": [
+        "Large deals move this number more than small deals."
+      ],
+      "examples": [
+        "What was dollar win rate in 2026-Q3?"
+      ],
+      "clarification_triggers": [
+        "User says win rate without count or amount."
+      ],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "bookings",
+      "label": "Bookings",
+      "version": 1,
+      "status": "certified",
+      "definition": "Sum of amount for closed won deals in the close period, split by deal type when asked.",
+      "owner": "Finance / RevOps",
+      "entity": "opportunities",
+      "date_field": "close_date",
+      "measure": {
+        "type": "sum",
+        "field": "amount"
+      },
+      "filters": [
+        {
+          "field": "stage",
+          "operator": "eq",
+          "value": "Closed Won"
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "industry",
+        "region",
+        "owner",
+        "source",
+        "type",
+        "stage",
+        "forecast_category"
+      ],
+      "synonyms": [
+        "signed bookings",
+        "closed won amount"
+      ],
+      "do_not_confuse_with": [
+        "arr",
+        "new_arr",
+        "recognized_revenue"
+      ],
+      "caveats": [
+        "The synthetic amount is annual contract value. Real companies must state TCV, ARR, billings, and revenue separately."
+      ],
+      "examples": [
+        "What were bookings in 2026-Q3 by type?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "average_deal_size",
+      "label": "Average Deal Size",
+      "version": 1,
+      "status": "certified",
+      "definition": "Average amount for closed won new business deals in the close period.",
+      "owner": "RevOps",
+      "entity": "opportunities",
+      "date_field": "close_date",
+      "measure": {
+        "type": "average",
+        "field": "amount"
+      },
+      "filters": [
+        {
+          "field": "type",
+          "operator": "eq",
+          "value": "new_business"
+        },
+        {
+          "field": "stage",
+          "operator": "eq",
+          "value": "Closed Won"
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "industry",
+        "region",
+        "owner",
+        "source",
+        "type",
+        "stage",
+        "forecast_category"
+      ],
+      "synonyms": [
+        "average ACV",
+        "average won deal"
+      ],
+      "do_not_confuse_with": [
+        "bookings"
+      ],
+      "caveats": [
+        "Mean can hide skew. Ask for median in real reporting when deal sizes vary widely."
+      ],
+      "examples": [
+        "What was average deal size in 2026-Q3 by segment?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "sales_cycle_days",
+      "label": "Sales Cycle Days",
+      "version": 1,
+      "status": "certified",
+      "definition": "Average days from qualified date to close date for closed won new business deals.",
+      "owner": "RevOps",
+      "entity": "opportunities",
+      "date_field": "close_date",
+      "measure": {
+        "type": "days_between_average",
+        "start_field": "qualified_date",
+        "end_field": "close_date"
+      },
+      "filters": [
+        {
+          "field": "type",
+          "operator": "eq",
+          "value": "new_business"
+        },
+        {
+          "field": "stage",
+          "operator": "eq",
+          "value": "Closed Won"
+        },
+        {
+          "field": "qualified_date",
+          "operator": "not_empty",
+          "value": true
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "industry",
+        "region",
+        "owner",
+        "source",
+        "type",
+        "stage",
+        "forecast_category"
+      ],
+      "synonyms": [
+        "days to close",
+        "qualified to close"
+      ],
+      "do_not_confuse_with": [
+        "stale_open_deal_rate"
+      ],
+      "caveats": [
+        "Deals missing qualified date stay out and should be counted in data quality checks."
+      ],
+      "examples": [
+        "What was sales cycle length for won deals in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "commit_forecast",
+      "label": "Commit Forecast",
+      "version": 1,
+      "status": "certified",
+      "definition": "Closed won amount in the period plus open commit-category deal amount closing in the period.",
+      "owner": "Sales Leadership / RevOps",
+      "entity": "opportunities",
+      "date_field": "close_date",
+      "measure": {
+        "type": "forecast_rollup",
+        "categories": [
+          "Commit"
+        ]
+      },
+      "filters": [
+        {
+          "field": "type",
+          "operator": "in",
+          "value": [
+            "new_business",
+            "expansion"
+          ]
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "industry",
+        "region",
+        "owner",
+        "source",
+        "type",
+        "stage",
+        "forecast_category"
+      ],
+      "synonyms": [
+        "commit",
+        "floor forecast"
+      ],
+      "do_not_confuse_with": [
+        "best_case_forecast",
+        "open_qualified_pipeline"
+      ],
+      "caveats": [
+        "Cumulative rollup. It includes closed won amount."
+      ],
+      "examples": [
+        "What is commit forecast for 2026-Q4 by segment?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "best_case_forecast",
+      "label": "Best Case Forecast",
+      "version": 1,
+      "status": "certified",
+      "definition": "Commit forecast plus open best-case deal amount closing in the period.",
+      "owner": "Sales Leadership / RevOps",
+      "entity": "opportunities",
+      "date_field": "close_date",
+      "measure": {
+        "type": "forecast_rollup",
+        "categories": [
+          "Commit",
+          "Best Case"
+        ]
+      },
+      "filters": [
+        {
+          "field": "type",
+          "operator": "in",
+          "value": [
+            "new_business",
+            "expansion"
+          ]
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "industry",
+        "region",
+        "owner",
+        "source",
+        "type",
+        "stage",
+        "forecast_category"
+      ],
+      "synonyms": [
+        "upside forecast",
+        "best case rollup"
+      ],
+      "do_not_confuse_with": [
+        "commit_forecast"
+      ],
+      "caveats": [
+        "Cumulative rollup. It includes closed won and commit amount."
+      ],
+      "examples": [
+        "What is best case forecast for 2026-Q4?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "pipeline_coverage_ratio",
+      "label": "Pipeline Coverage Ratio",
+      "version": 1,
+      "status": "certified",
+      "definition": "Open qualified pipeline closing in the period divided by remaining bookings target for the period.",
+      "owner": "RevOps",
+      "entity": "opportunities",
+      "date_field": "close_date",
+      "measure": {
+        "type": "coverage"
+      },
+      "filters": [
+        {
+          "field": "type",
+          "operator": "in",
+          "value": [
+            "new_business",
+            "expansion"
+          ]
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment"
+      ],
+      "synonyms": [
+        "coverage",
+        "pipeline to target"
+      ],
+      "do_not_confuse_with": [
+        "open_qualified_pipeline"
+      ],
+      "caveats": [
+        "Remaining target subtracts closed won amount already booked in the period. Segment is the supported slice in v0."
+      ],
+      "examples": [
+        "What is pipeline coverage for 2026-Q4 by segment?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "mqls",
+      "label": "MQLs",
+      "version": 1,
+      "status": "certified",
+      "definition": "Count of contacts with an MQL date in the period.",
+      "owner": "Marketing Ops",
+      "entity": "contacts",
+      "date_field": "mql_date",
+      "measure": {
+        "type": "count"
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "industry",
+        "region",
+        "source",
+        "seniority",
+        "lifecycle_stage"
+      ],
+      "synonyms": [
+        "marketing qualified leads"
+      ],
+      "do_not_confuse_with": [
+        "sals",
+        "sqls"
+      ],
+      "caveats": [
+        "The fictional data stores the MQL date. Real criteria need fit and engagement rules."
+      ],
+      "examples": [
+        "How many MQLs did we create in 2026-Q3 by source?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "sals",
+      "label": "SALs",
+      "version": 1,
+      "status": "certified",
+      "definition": "Count of contacts with a sales accepted date in the period.",
+      "owner": "Sales Development / RevOps",
+      "entity": "contacts",
+      "date_field": "sal_date",
+      "measure": {
+        "type": "count"
+      },
+      "filters": [
+        {
+          "field": "sal_date",
+          "operator": "not_empty",
+          "value": true
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "industry",
+        "region",
+        "source",
+        "seniority",
+        "lifecycle_stage"
+      ],
+      "synonyms": [
+        "sales accepted leads",
+        "accepted MQLs"
+      ],
+      "do_not_confuse_with": [
+        "sqls",
+        "mqls"
+      ],
+      "caveats": [
+        "Acceptance means sales agreed to work the lead. Qualification still needs a conversation."
+      ],
+      "examples": [
+        "How many SALs did we accept in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "sqls",
+      "label": "SQLs",
+      "version": 1,
+      "status": "certified",
+      "definition": "Count of contacts with an SQL date in the period.",
+      "owner": "Sales",
+      "entity": "contacts",
+      "date_field": "sql_date",
+      "measure": {
+        "type": "count"
+      },
+      "filters": [
+        {
+          "field": "sql_date",
+          "operator": "not_empty",
+          "value": true
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "industry",
+        "region",
+        "source",
+        "seniority",
+        "lifecycle_stage"
+      ],
+      "synonyms": [
+        "sales qualified leads"
+      ],
+      "do_not_confuse_with": [
+        "sals",
+        "sqos"
+      ],
+      "caveats": [
+        "Contact grain in v0. Account grain needs a separate definition."
+      ],
+      "examples": [
+        "How many SQLs did we create in 2026-Q3 by source?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "mql_to_sql_rate",
+      "label": "MQL to SQL Rate",
+      "version": 1,
+      "status": "certified",
+      "definition": "Share of contacts with an MQL date in the period who also have an SQL date.",
+      "owner": "RevOps",
+      "entity": "contacts",
+      "date_field": "mql_date",
+      "measure": {
+        "type": "ratio",
+        "numerator_filters": [
+          {
+            "field": "sql_date",
+            "operator": "not_empty",
+            "value": true
+          }
+        ],
+        "denominator_filters": []
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "industry",
+        "region",
+        "source",
+        "seniority",
+        "lifecycle_stage"
+      ],
+      "synonyms": [
+        "MQL conversion",
+        "lead conversion"
+      ],
+      "do_not_confuse_with": [
+        "sqls"
+      ],
+      "caveats": [
+        "Cohort logic. Recent cohorts may still mature."
+      ],
+      "examples": [
+        "What was MQL to SQL rate for 2026-Q2 by source?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "sla_attainment_rate",
+      "label": "SLA Attainment Rate",
+      "version": 1,
+      "status": "certified",
+      "definition": "Share of MQL contacts in the period with first response within 24 hours.",
+      "owner": "RevOps",
+      "entity": "contacts",
+      "date_field": "mql_date",
+      "measure": {
+        "type": "ratio",
+        "numerator_filters": [
+          {
+            "field": "first_response_hours",
+            "operator": "lte",
+            "value": 24
+          }
+        ],
+        "denominator_filters": []
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "industry",
+        "region",
+        "source",
+        "seniority",
+        "lifecycle_stage"
+      ],
+      "synonyms": [
+        "response SLA",
+        "speed to lead SLA"
+      ],
+      "do_not_confuse_with": [
+        "mql_to_sql_rate"
+      ],
+      "caveats": [
+        "Calendar hours in v0. Real teams should state business hours or calendar hours."
+      ],
+      "examples": [
+        "What was SLA attainment in 2026-Q3 by source?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "arr",
+      "label": "ARR",
+      "version": 1,
+      "status": "certified",
+      "definition": "Annual recurring revenue from subscriptions active at period end.",
+      "owner": "Finance / RevOps",
+      "entity": "subscriptions",
+      "date_field": "period_end",
+      "measure": {
+        "type": "snapshot_sum",
+        "field": "arr"
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "owner"
+      ],
+      "synonyms": [
+        "ending ARR",
+        "active ARR"
+      ],
+      "do_not_confuse_with": [
+        "new_arr",
+        "net_new_arr",
+        "bookings"
+      ],
+      "caveats": [
+        "Snapshot at period end. Start date must be on or before period end and end date must be blank or after period end."
+      ],
+      "examples": [
+        "What was ARR at the end of 2026-Q3 by segment?"
+      ],
+      "clarification_triggers": [
+        "User says ARR without ending, new, or net new."
+      ],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "new_arr",
+      "label": "New ARR",
+      "version": 1,
+      "status": "certified",
+      "definition": "ARR added from first subscriptions with effective date in the period.",
+      "owner": "Finance / RevOps",
+      "entity": "subscription_events",
+      "date_field": "event_date",
+      "measure": {
+        "type": "sum",
+        "field": "arr_delta"
+      },
+      "filters": [
+        {
+          "field": "type",
+          "operator": "eq",
+          "value": "new"
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "owner"
+      ],
+      "synonyms": [
+        "new logo ARR"
+      ],
+      "do_not_confuse_with": [
+        "net_new_arr",
+        "bookings"
+      ],
+      "caveats": [
+        "Effective date controls the period."
+      ],
+      "examples": [
+        "How much new ARR landed in 2026-Q3?"
+      ],
+      "clarification_triggers": [
+        "User says ARR without ending, new, or net new."
+      ],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "expansion_arr",
+      "label": "Expansion ARR",
+      "version": 1,
+      "status": "certified",
+      "definition": "Positive ARR movement from existing customers in the period.",
+      "owner": "Finance / RevOps / CS",
+      "entity": "subscription_events",
+      "date_field": "event_date",
+      "measure": {
+        "type": "sum",
+        "field": "arr_delta"
+      },
+      "filters": [
+        {
+          "field": "type",
+          "operator": "eq",
+          "value": "expansion"
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "owner"
+      ],
+      "synonyms": [
+        "upsell ARR",
+        "cross-sell ARR"
+      ],
+      "do_not_confuse_with": [
+        "new_arr",
+        "net_new_arr"
+      ],
+      "caveats": [
+        "Renewal at flat ARR stays out."
+      ],
+      "examples": [
+        "How much expansion ARR landed in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "contraction_arr",
+      "label": "Contraction ARR",
+      "version": 1,
+      "status": "certified",
+      "definition": "Absolute ARR reduction from customers who remain active in the period.",
+      "owner": "Finance / RevOps / CS",
+      "entity": "subscription_events",
+      "date_field": "event_date",
+      "measure": {
+        "type": "absolute_sum",
+        "field": "arr_delta"
+      },
+      "filters": [
+        {
+          "field": "type",
+          "operator": "eq",
+          "value": "contraction"
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "owner"
+      ],
+      "synonyms": [
+        "downgrade ARR"
+      ],
+      "do_not_confuse_with": [
+        "churned_arr"
+      ],
+      "caveats": [
+        "Reported as a positive loss amount."
+      ],
+      "examples": [
+        "How much contraction ARR happened in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "churned_arr",
+      "label": "Churned ARR",
+      "version": 1,
+      "status": "certified",
+      "definition": "Absolute ARR lost when customers churn in the period.",
+      "owner": "Finance / RevOps / CS",
+      "entity": "subscription_events",
+      "date_field": "event_date",
+      "measure": {
+        "type": "absolute_sum",
+        "field": "arr_delta"
+      },
+      "filters": [
+        {
+          "field": "type",
+          "operator": "eq",
+          "value": "churn"
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "owner"
+      ],
+      "synonyms": [
+        "ARR churn dollars",
+        "lost ARR"
+      ],
+      "do_not_confuse_with": [
+        "arr_churn_rate",
+        "logo_churn_rate"
+      ],
+      "caveats": [
+        "Dollar churn. Logo churn is separate."
+      ],
+      "examples": [
+        "How much ARR churned in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "net_new_arr",
+      "label": "Net New ARR",
+      "version": 1,
+      "status": "certified",
+      "definition": "New ARR plus expansion ARR minus contraction ARR minus churned ARR in the period.",
+      "owner": "Finance / RevOps",
+      "entity": "subscription_events",
+      "date_field": "event_date",
+      "measure": {
+        "type": "net_new_arr"
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "owner"
+      ],
+      "synonyms": [
+        "net ARR added"
+      ],
+      "do_not_confuse_with": [
+        "new_arr",
+        "arr"
+      ],
+      "caveats": [
+        "Movement in the period. Ending ARR is a snapshot."
+      ],
+      "examples": [
+        "What was net new ARR in 2026-Q3 by segment?"
+      ],
+      "clarification_triggers": [
+        "User says ARR without ending, new, or net new."
+      ],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "grr",
+      "label": "Gross Revenue Retention",
+      "version": 1,
+      "status": "certified",
+      "definition": "Starting ARR minus contraction and churn, divided by starting ARR for the period.",
+      "owner": "CS / Finance / RevOps",
+      "entity": "subscriptions",
+      "date_field": "period_start",
+      "measure": {
+        "type": "retention",
+        "include_expansion": false
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "owner"
+      ],
+      "synonyms": [
+        "gross retention",
+        "GRR"
+      ],
+      "do_not_confuse_with": [
+        "nrr",
+        "gross_renewal_rate_arr"
+      ],
+      "caveats": [
+        "Existing customer cohort only. Expansion stays out."
+      ],
+      "examples": [
+        "What was GRR in 2026-Q3 by segment?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "nrr",
+      "label": "Net Revenue Retention",
+      "version": 1,
+      "status": "certified",
+      "definition": "Starting ARR plus expansion minus contraction and churn, divided by starting ARR for the period.",
+      "owner": "CS / Finance / RevOps",
+      "entity": "subscriptions",
+      "date_field": "period_start",
+      "measure": {
+        "type": "retention",
+        "include_expansion": true
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "owner"
+      ],
+      "synonyms": [
+        "net retention",
+        "NRR"
+      ],
+      "do_not_confuse_with": [
+        "grr"
+      ],
+      "caveats": [
+        "Report with GRR so expansion does not hide churn."
+      ],
+      "examples": [
+        "What was NRR in 2026-Q3 by segment?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "arr_churn_rate",
+      "label": "ARR Churn Rate",
+      "version": 1,
+      "status": "certified",
+      "definition": "Churned ARR in the period divided by starting ARR.",
+      "owner": "CS / Finance / RevOps",
+      "entity": "subscriptions",
+      "date_field": "period_start",
+      "measure": {
+        "type": "churn_rate"
+      },
+      "filters": [],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "owner"
+      ],
+      "synonyms": [
+        "revenue churn rate"
+      ],
+      "do_not_confuse_with": [
+        "logo_churn_rate",
+        "grr"
+      ],
+      "caveats": [
+        "Dollar churn rate for the starting cohort."
+      ],
+      "examples": [
+        "What was ARR churn rate in 2026-Q3?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    },
+    {
+      "name": "stale_open_deal_rate",
+      "label": "Stale Open Deal Rate",
+      "version": 1,
+      "status": "certified",
+      "definition": "Share of open qualified deals closing in the period with last activity more than 14 days before close date in the synthetic snapshot.",
+      "owner": "Sales Ops / RevOps",
+      "entity": "opportunities",
+      "date_field": "close_date",
+      "measure": {
+        "type": "stale_rate"
+      },
+      "filters": [
+        {
+          "field": "stage",
+          "operator": "not_in",
+          "value": [
+            "Closed Won",
+            "Closed Lost"
+          ]
+        },
+        {
+          "field": "qualification_reason",
+          "operator": "not_empty",
+          "value": true
+        }
+      ],
+      "exclusions": [
+        "is_test = true"
+      ],
+      "dimensions": [
+        "segment",
+        "industry",
+        "region",
+        "owner",
+        "source",
+        "type",
+        "stage",
+        "forecast_category"
+      ],
+      "synonyms": [
+        "inactive deal rate",
+        "stale pipeline rate"
+      ],
+      "do_not_confuse_with": [
+        "open_qualified_pipeline"
+      ],
+      "caveats": [
+        "Synthetic proxy because the file has one snapshot. Real systems should measure from today or a stated snapshot date."
+      ],
+      "examples": [
+        "What share of open qualified deals closing in 2026-Q4 are stale?"
+      ],
+      "clarification_triggers": [],
+      "change_log": [
+        {
+          "version": 1,
+          "date": "2026-12-30",
+          "note": "Initial fictional-company definition."
+        }
+      ]
+    }
+  ]
+}

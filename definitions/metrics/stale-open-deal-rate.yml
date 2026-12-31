@@ -1,0 +1,44 @@
+name: "stale_open_deal_rate"
+label: "Stale Open Deal Rate"
+version: 1
+status: "certified"
+definition: "Share of open qualified deals closing in the period with last activity more than 14 days before close date in the synthetic snapshot."
+owner: "Sales Ops / RevOps"
+entity: "opportunities"
+date_field: "close_date"
+measure:
+  type: "stale_rate"
+filters:
+  - field: "stage"
+    operator: "not_in"
+    value:
+      - "Closed Won"
+      - "Closed Lost"
+  - field: "qualification_reason"
+    operator: "not_empty"
+    value: true
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "industry"
+  - "region"
+  - "owner"
+  - "source"
+  - "type"
+  - "stage"
+  - "forecast_category"
+synonyms:
+  - "inactive deal rate"
+  - "stale pipeline rate"
+do_not_confuse_with:
+  - "open_qualified_pipeline"
+caveats:
+  - "Synthetic proxy because the file has one snapshot. Real systems should measure from today or a stated snapshot date."
+examples:
+  - "What share of open qualified deals closing in 2026-Q4 are stale?"
+clarification_triggers: []
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

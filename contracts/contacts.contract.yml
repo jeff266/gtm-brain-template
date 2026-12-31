@@ -1,0 +1,7 @@
+owner: Marketing Ops
+grain: one row per contact
+primary_key: contact_id
+required_fields: [contact_id, account_id, title, seniority, lifecycle_stage, source, is_test]
+pii: fictional names only
+ai_use: lifecycle metrics and routing exercises
+breaking_change_policy: pull request plus lifecycle owner approval

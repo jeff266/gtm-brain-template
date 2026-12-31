@@ -1,0 +1,45 @@
+name: "sqos"
+label: "SQOs"
+version: 1
+status: "certified"
+definition: "Count of new business and expansion deals that reached qualification in the period."
+owner: "Sales / RevOps"
+entity: "opportunities"
+date_field: "qualified_date"
+measure:
+  type: "count"
+filters:
+  - field: "type"
+    operator: "in"
+    value:
+      - "new_business"
+      - "expansion"
+  - field: "qualification_reason"
+    operator: "not_empty"
+    value: true
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "industry"
+  - "region"
+  - "owner"
+  - "source"
+  - "type"
+  - "stage"
+  - "forecast_category"
+synonyms:
+  - "sales qualified opportunities"
+  - "qualified opportunities"
+do_not_confuse_with:
+  - "sqls"
+  - "pipeline_created"
+caveats:
+  - "Count deals once. Renewals stay out."
+examples:
+  - "How many SQOs did we create in 2026-Q3?"
+clarification_triggers: []
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

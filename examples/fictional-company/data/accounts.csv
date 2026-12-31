@@ -1,0 +1,50 @@
+account_id,name,segment,industry,employee_band,region,lifecycle_stage,owner,icp_tier,is_test
+acct_001,North Pier 1,SMB,Logistics,11-50,West,Customer,Avery Chen,Tier 1,false
+acct_002,Blue Canyon 1,Mid-Market,Healthcare Ops,51-500,Central,Opportunity,Jordan Lee,Tier 2,false
+acct_003,Atlas Freight 1,Enterprise,Fintech,501+,East,Lead,Priya Patel,Tier 3,false
+acct_004,Cedar Health 1,SMB,Manufacturing,11-50,EMEA,Customer,Sam Rivera,Tier 1,false
+acct_005,Bright Ledger 1,Mid-Market,Retail,51-500,West,Opportunity,Avery Chen,Tier 2,false
+acct_006,ForgeWorks 1,Enterprise,Professional Services,501+,Central,Lead,Jordan Lee,Tier 3,false
+acct_007,Harbor Retail 1,SMB,Logistics,11-50,East,Customer,Priya Patel,Tier 1,false
+acct_008,Summit Legal 1,Mid-Market,Healthcare Ops,51-500,EMEA,Opportunity,Sam Rivera,Tier 2,false
+acct_009,Pioneer Foods 1,Enterprise,Fintech,501+,West,Lead,Avery Chen,Tier 3,false
+acct_010,Vertex Labs 1,SMB,Manufacturing,11-50,Central,Customer,Jordan Lee,Tier 1,false
+acct_011,Silverline 1,Mid-Market,Retail,51-500,East,Opportunity,Priya Patel,Tier 2,false
+acct_012,Metro Dental 1,Enterprise,Professional Services,501+,EMEA,Lead,Sam Rivera,Tier 3,false
+acct_013,North Pier 2,SMB,Logistics,11-50,West,Customer,Avery Chen,Tier 1,false
+acct_014,Blue Canyon 2,Mid-Market,Healthcare Ops,51-500,Central,Opportunity,Jordan Lee,Tier 2,false
+acct_015,Atlas Freight 2,Enterprise,Fintech,501+,East,Lead,Priya Patel,Tier 3,false
+acct_016,Cedar Health 2,SMB,Manufacturing,11-50,EMEA,Customer,Sam Rivera,Tier 1,false
+acct_017,Bright Ledger 2,Mid-Market,Retail,51-500,West,Opportunity,Avery Chen,Tier 2,false
+acct_018,ForgeWorks 2,Enterprise,Professional Services,501+,Central,Lead,Jordan Lee,Tier 3,false
+acct_019,Harbor Retail 2,SMB,Logistics,11-50,East,Customer,Priya Patel,Tier 1,false
+acct_020,Summit Legal 2,Mid-Market,Healthcare Ops,51-500,EMEA,Opportunity,Sam Rivera,Tier 2,false
+acct_021,Pioneer Foods 2,Enterprise,Fintech,501+,West,Lead,Avery Chen,Tier 3,false
+acct_022,Vertex Labs 2,SMB,Manufacturing,11-50,Central,Customer,Jordan Lee,Tier 1,false
+acct_023,Silverline 2,Mid-Market,Retail,51-500,East,Opportunity,Priya Patel,Tier 2,false
+acct_024,Metro Dental 2,Enterprise,Professional Services,501+,EMEA,Lead,Sam Rivera,Tier 3,false
+acct_025,North Pier 3,SMB,Logistics,11-50,West,Customer,Avery Chen,Tier 1,false
+acct_026,Blue Canyon 3,Mid-Market,Healthcare Ops,51-500,Central,Opportunity,Jordan Lee,Tier 2,false
+acct_027,Atlas Freight 3,Enterprise,Fintech,501+,East,Lead,Priya Patel,Tier 3,false
+acct_028,Cedar Health 3,SMB,Manufacturing,11-50,EMEA,Customer,Sam Rivera,Tier 1,false
+acct_029,Bright Ledger 3,Mid-Market,Retail,51-500,West,Opportunity,Avery Chen,Tier 2,false
+acct_030,ForgeWorks 3,Enterprise,Professional Services,501+,Central,Lead,Jordan Lee,Tier 3,false
+acct_031,Harbor Retail 3,SMB,Logistics,11-50,East,Customer,Priya Patel,Tier 1,false
+acct_032,Summit Legal 3,Mid-Market,Healthcare Ops,51-500,EMEA,Opportunity,Sam Rivera,Tier 2,false
+acct_033,Pioneer Foods 3,Enterprise,Fintech,501+,West,Lead,Avery Chen,Tier 3,false
+acct_034,Vertex Labs 3,SMB,Manufacturing,11-50,Central,Customer,Jordan Lee,Tier 1,false
+acct_035,Silverline 3,Mid-Market,Retail,51-500,East,Opportunity,Priya Patel,Tier 2,false
+acct_036,Metro Dental 3,Enterprise,Professional Services,501+,EMEA,Lead,Sam Rivera,Tier 3,false
+acct_037,North Pier 4,SMB,Logistics,11-50,West,Customer,Avery Chen,Tier 1,false
+acct_038,Blue Canyon 4,Mid-Market,Healthcare Ops,51-500,Central,Opportunity,Jordan Lee,Tier 2,false
+acct_039,Atlas Freight 4,Enterprise,Fintech,501+,East,Lead,Priya Patel,Tier 3,false
+acct_040,Cedar Health 4,SMB,Manufacturing,11-50,EMEA,Customer,Sam Rivera,Tier 1,false
+acct_041,Bright Ledger 4,Mid-Market,Retail,51-500,West,Opportunity,Avery Chen,Tier 2,false
+acct_042,ForgeWorks 4,Enterprise,Professional Services,501+,Central,Lead,Jordan Lee,Tier 3,false
+acct_043,Harbor Retail 4,SMB,Logistics,11-50,East,Customer,Priya Patel,Tier 1,false
+acct_044,Summit Legal 4,Mid-Market,Healthcare Ops,51-500,EMEA,Opportunity,Sam Rivera,Tier 2,false
+acct_045,Pioneer Foods 4,Enterprise,Fintech,501+,West,Lead,Avery Chen,Tier 3,false
+acct_046,Vertex Labs 4,SMB,Manufacturing,11-50,Central,Customer,Jordan Lee,Tier 1,false
+acct_047,Silverline 4,Mid-Market,Retail,51-500,East,Opportunity,Priya Patel,Tier 2,false
+acct_048,Metro Dental 4,Enterprise,Professional Services,501+,EMEA,Lead,Sam Rivera,Tier 3,false
+acct_test,Internal Test Account,SMB,Internal,1-10,West,Customer,Avery Chen,Tier 3,true

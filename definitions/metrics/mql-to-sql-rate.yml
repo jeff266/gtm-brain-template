@@ -1,0 +1,39 @@
+name: "mql_to_sql_rate"
+label: "MQL to SQL Rate"
+version: 1
+status: "certified"
+definition: "Share of contacts with an MQL date in the period who also have an SQL date."
+owner: "RevOps"
+entity: "contacts"
+date_field: "mql_date"
+measure:
+  type: "ratio"
+  numerator_filters:
+    - field: "sql_date"
+      operator: "not_empty"
+      value: true
+  denominator_filters: []
+filters: []
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "industry"
+  - "region"
+  - "source"
+  - "seniority"
+  - "lifecycle_stage"
+synonyms:
+  - "MQL conversion"
+  - "lead conversion"
+do_not_confuse_with:
+  - "sqls"
+caveats:
+  - "Cohort logic. Recent cohorts may still mature."
+examples:
+  - "What was MQL to SQL rate for 2026-Q2 by source?"
+clarification_triggers: []
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

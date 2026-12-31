@@ -1,0 +1,7 @@
+owner: RevOps
+grain: one row per opportunity
+primary_key: opportunity_id
+required_fields: [opportunity_id, account_id, type, stage, amount, created_date, close_date, forecast_category, source, owner, is_test]
+qualification_fields: [qualified_date, qualification_reason, next_step_date]
+ai_use: pipeline, forecast, bookings, win rate, hygiene
+breaking_change_policy: pull request plus RevOps approval and golden question update

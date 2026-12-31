@@ -1,0 +1,34 @@
+name: "mqls"
+label: "MQLs"
+version: 1
+status: "certified"
+definition: "Count of contacts with an MQL date in the period."
+owner: "Marketing Ops"
+entity: "contacts"
+date_field: "mql_date"
+measure:
+  type: "count"
+filters: []
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "industry"
+  - "region"
+  - "source"
+  - "seniority"
+  - "lifecycle_stage"
+synonyms:
+  - "marketing qualified leads"
+do_not_confuse_with:
+  - "sals"
+  - "sqls"
+caveats:
+  - "The fictional data stores the MQL date. Real criteria need fit and engagement rules."
+examples:
+  - "How many MQLs did we create in 2026-Q3 by source?"
+clarification_triggers: []
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

@@ -1,0 +1,11 @@
+dimensions:
+  segment: Account segment. SMB, Mid-Market, or Enterprise in the fictional data.
+  industry: Account industry.
+  region: Account region.
+  owner: Record owner.
+  source: Lead or deal source.
+  type: Opportunity type or event type, depending on metric entity.
+  stage: Opportunity stage.
+  forecast_category: Pipeline, Best Case, Commit, or Closed.
+  seniority: Contact seniority.
+  lifecycle_stage: Contact lifecycle stage.

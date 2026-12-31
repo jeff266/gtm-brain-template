@@ -1,0 +1,42 @@
+name: "bookings"
+label: "Bookings"
+version: 1
+status: "certified"
+definition: "Sum of amount for closed won deals in the close period, split by deal type when asked."
+owner: "Finance / RevOps"
+entity: "opportunities"
+date_field: "close_date"
+measure:
+  type: "sum"
+  field: "amount"
+filters:
+  - field: "stage"
+    operator: "eq"
+    value: "Closed Won"
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "industry"
+  - "region"
+  - "owner"
+  - "source"
+  - "type"
+  - "stage"
+  - "forecast_category"
+synonyms:
+  - "signed bookings"
+  - "closed won amount"
+do_not_confuse_with:
+  - "arr"
+  - "new_arr"
+  - "recognized_revenue"
+caveats:
+  - "The synthetic amount is annual contract value. Real companies must state TCV, ARR, billings, and revenue separately."
+examples:
+  - "What were bookings in 2026-Q3 by type?"
+clarification_triggers: []
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

@@ -1,0 +1,6 @@
+owner: Sales Ops
+grain: one row per activity
+primary_key: activity_id
+required_fields: [activity_id, opportunity_id, account_id, type, date, summary, stated_facts]
+ai_use: MEDDICC evidence and deal hygiene exercises
+breaking_change_policy: pull request plus Sales Ops approval

@@ -1,0 +1,35 @@
+name: "churned_arr"
+label: "Churned ARR"
+version: 1
+status: "certified"
+definition: "Absolute ARR lost when customers churn in the period."
+owner: "Finance / RevOps / CS"
+entity: "subscription_events"
+date_field: "event_date"
+measure:
+  type: "absolute_sum"
+  field: "arr_delta"
+filters:
+  - field: "type"
+    operator: "eq"
+    value: "churn"
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "owner"
+synonyms:
+  - "ARR churn dollars"
+  - "lost ARR"
+do_not_confuse_with:
+  - "arr_churn_rate"
+  - "logo_churn_rate"
+caveats:
+  - "Dollar churn. Logo churn is separate."
+examples:
+  - "How much ARR churned in 2026-Q3?"
+clarification_triggers: []
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

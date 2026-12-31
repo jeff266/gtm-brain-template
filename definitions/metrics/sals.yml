@@ -1,0 +1,38 @@
+name: "sals"
+label: "SALs"
+version: 1
+status: "certified"
+definition: "Count of contacts with a sales accepted date in the period."
+owner: "Sales Development / RevOps"
+entity: "contacts"
+date_field: "sal_date"
+measure:
+  type: "count"
+filters:
+  - field: "sal_date"
+    operator: "not_empty"
+    value: true
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "industry"
+  - "region"
+  - "source"
+  - "seniority"
+  - "lifecycle_stage"
+synonyms:
+  - "sales accepted leads"
+  - "accepted MQLs"
+do_not_confuse_with:
+  - "sqls"
+  - "mqls"
+caveats:
+  - "Acceptance means sales agreed to work the lead. Qualification still needs a conversation."
+examples:
+  - "How many SALs did we accept in 2026-Q3?"
+clarification_triggers: []
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

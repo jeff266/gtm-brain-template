@@ -1,0 +1,5 @@
+lead:
+  primary_key: contact_id
+  required: [account_id, title, seniority, lifecycle_stage, source]
+  lifecycle_dates: [mql_date, sal_date, sql_date]
+  dimensions: [segment, industry, region, source, seniority, lifecycle_stage]

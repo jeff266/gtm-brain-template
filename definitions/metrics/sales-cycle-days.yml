@@ -1,0 +1,47 @@
+name: "sales_cycle_days"
+label: "Sales Cycle Days"
+version: 1
+status: "certified"
+definition: "Average days from qualified date to close date for closed won new business deals."
+owner: "RevOps"
+entity: "opportunities"
+date_field: "close_date"
+measure:
+  type: "days_between_average"
+  start_field: "qualified_date"
+  end_field: "close_date"
+filters:
+  - field: "type"
+    operator: "eq"
+    value: "new_business"
+  - field: "stage"
+    operator: "eq"
+    value: "Closed Won"
+  - field: "qualified_date"
+    operator: "not_empty"
+    value: true
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "industry"
+  - "region"
+  - "owner"
+  - "source"
+  - "type"
+  - "stage"
+  - "forecast_category"
+synonyms:
+  - "days to close"
+  - "qualified to close"
+do_not_confuse_with:
+  - "stale_open_deal_rate"
+caveats:
+  - "Deals missing qualified date stay out and should be counted in data quality checks."
+examples:
+  - "What was sales cycle length for won deals in 2026-Q3?"
+clarification_triggers: []
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

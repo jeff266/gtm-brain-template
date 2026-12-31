@@ -1,0 +1,44 @@
+name: "best_case_forecast"
+label: "Best Case Forecast"
+version: 1
+status: "certified"
+definition: "Commit forecast plus open best-case deal amount closing in the period."
+owner: "Sales Leadership / RevOps"
+entity: "opportunities"
+date_field: "close_date"
+measure:
+  type: "forecast_rollup"
+  categories:
+    - "Commit"
+    - "Best Case"
+filters:
+  - field: "type"
+    operator: "in"
+    value:
+      - "new_business"
+      - "expansion"
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "industry"
+  - "region"
+  - "owner"
+  - "source"
+  - "type"
+  - "stage"
+  - "forecast_category"
+synonyms:
+  - "upside forecast"
+  - "best case rollup"
+do_not_confuse_with:
+  - "commit_forecast"
+caveats:
+  - "Cumulative rollup. It includes closed won and commit amount."
+examples:
+  - "What is best case forecast for 2026-Q4?"
+clarification_triggers: []
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

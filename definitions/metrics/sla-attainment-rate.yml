@@ -1,0 +1,39 @@
+name: "sla_attainment_rate"
+label: "SLA Attainment Rate"
+version: 1
+status: "certified"
+definition: "Share of MQL contacts in the period with first response within 24 hours."
+owner: "RevOps"
+entity: "contacts"
+date_field: "mql_date"
+measure:
+  type: "ratio"
+  numerator_filters:
+    - field: "first_response_hours"
+      operator: "lte"
+      value: 24
+  denominator_filters: []
+filters: []
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "industry"
+  - "region"
+  - "source"
+  - "seniority"
+  - "lifecycle_stage"
+synonyms:
+  - "response SLA"
+  - "speed to lead SLA"
+do_not_confuse_with:
+  - "mql_to_sql_rate"
+caveats:
+  - "Calendar hours in v0. Real teams should state business hours or calendar hours."
+examples:
+  - "What was SLA attainment in 2026-Q3 by source?"
+clarification_triggers: []
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

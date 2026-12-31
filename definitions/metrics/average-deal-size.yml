@@ -1,0 +1,43 @@
+name: "average_deal_size"
+label: "Average Deal Size"
+version: 1
+status: "certified"
+definition: "Average amount for closed won new business deals in the close period."
+owner: "RevOps"
+entity: "opportunities"
+date_field: "close_date"
+measure:
+  type: "average"
+  field: "amount"
+filters:
+  - field: "type"
+    operator: "eq"
+    value: "new_business"
+  - field: "stage"
+    operator: "eq"
+    value: "Closed Won"
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "industry"
+  - "region"
+  - "owner"
+  - "source"
+  - "type"
+  - "stage"
+  - "forecast_category"
+synonyms:
+  - "average ACV"
+  - "average won deal"
+do_not_confuse_with:
+  - "bookings"
+caveats:
+  - "Mean can hide skew. Ask for median in real reporting when deal sizes vary widely."
+examples:
+  - "What was average deal size in 2026-Q3 by segment?"
+clarification_triggers: []
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

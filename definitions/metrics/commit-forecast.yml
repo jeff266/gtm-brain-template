@@ -1,0 +1,44 @@
+name: "commit_forecast"
+label: "Commit Forecast"
+version: 1
+status: "certified"
+definition: "Closed won amount in the period plus open commit-category deal amount closing in the period."
+owner: "Sales Leadership / RevOps"
+entity: "opportunities"
+date_field: "close_date"
+measure:
+  type: "forecast_rollup"
+  categories:
+    - "Commit"
+filters:
+  - field: "type"
+    operator: "in"
+    value:
+      - "new_business"
+      - "expansion"
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "industry"
+  - "region"
+  - "owner"
+  - "source"
+  - "type"
+  - "stage"
+  - "forecast_category"
+synonyms:
+  - "commit"
+  - "floor forecast"
+do_not_confuse_with:
+  - "best_case_forecast"
+  - "open_qualified_pipeline"
+caveats:
+  - "Cumulative rollup. It includes closed won amount."
+examples:
+  - "What is commit forecast for 2026-Q4 by segment?"
+clarification_triggers: []
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

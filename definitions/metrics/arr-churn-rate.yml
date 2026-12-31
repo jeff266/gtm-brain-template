@@ -1,0 +1,30 @@
+name: "arr_churn_rate"
+label: "ARR Churn Rate"
+version: 1
+status: "certified"
+definition: "Churned ARR in the period divided by starting ARR."
+owner: "CS / Finance / RevOps"
+entity: "subscriptions"
+date_field: "period_start"
+measure:
+  type: "churn_rate"
+filters: []
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "owner"
+synonyms:
+  - "revenue churn rate"
+do_not_confuse_with:
+  - "logo_churn_rate"
+  - "grr"
+caveats:
+  - "Dollar churn rate for the starting cohort."
+examples:
+  - "What was ARR churn rate in 2026-Q3?"
+clarification_triggers: []
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

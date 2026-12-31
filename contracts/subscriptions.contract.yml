@@ -1,0 +1,6 @@
+owner: Finance / RevOps
+grain: one row per subscription
+primary_key: subscription_id
+required_fields: [subscription_id, account_id, segment, owner, start_date, arr, status, is_test]
+ai_use: ARR snapshot and retention cohort
+breaking_change_policy: pull request plus Finance approval

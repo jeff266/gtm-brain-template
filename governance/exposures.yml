@@ -1,0 +1,10 @@
+exposures:
+  - name: forecast_review
+    owner: RevOps
+    metrics: [commit_forecast, best_case_forecast, open_qualified_pipeline, pipeline_coverage_ratio]
+  - name: board_reporting
+    owner: Finance
+    metrics: [arr, net_new_arr, grr, nrr, bookings]
+  - name: funnel_review
+    owner: Marketing Ops
+    metrics: [mqls, sals, sqls, sqos, mql_to_sql_rate]

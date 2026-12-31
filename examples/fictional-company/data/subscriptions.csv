@@ -1,0 +1,17 @@
+subscription_id,account_id,segment,owner,start_date,end_date,arr,status,renewal_due_date,is_test
+sub_001,acct_001,SMB,Avery Chen,2025-07-01,2026-09-30,24000,Churned,2026-07-01,false
+sub_004,acct_004,SMB,Sam Rivera,2025-09-26,,42000,Active,2026-09-26,false
+sub_007,acct_007,SMB,Priya Patel,2025-12-22,,30000,Active,2026-12-22,false
+sub_010,acct_010,SMB,Jordan Lee,2026-03-19,,48000,Active,2027-03-19,false
+sub_013,acct_013,SMB,Avery Chen,2026-06-14,,36000,Active,2027-06-14,false
+sub_016,acct_016,SMB,Sam Rivera,2026-09-09,2026-08-01,24000,Churned,2027-09-09,false
+sub_019,acct_019,SMB,Priya Patel,2025-09-06,,42000,Active,2026-09-06,false
+sub_022,acct_022,SMB,Jordan Lee,2025-12-02,,30000,Active,2026-12-02,false
+sub_025,acct_025,SMB,Avery Chen,2026-02-27,,48000,Active,2027-02-27,false
+sub_028,acct_028,SMB,Sam Rivera,2026-05-25,,36000,Active,2027-05-25,false
+sub_031,acct_031,SMB,Priya Patel,2026-08-20,2026-08-21,24000,Churned,2027-08-20,false
+sub_034,acct_034,SMB,Jordan Lee,2025-08-17,,42000,Active,2026-08-17,false
+sub_037,acct_037,SMB,Avery Chen,2025-11-12,,30000,Active,2026-11-12,false
+sub_040,acct_040,SMB,Sam Rivera,2026-02-07,,48000,Active,2027-02-07,false
+sub_043,acct_043,SMB,Priya Patel,2026-05-05,,36000,Active,2027-05-05,false
+sub_046,acct_046,SMB,Jordan Lee,2026-07-31,2026-09-10,24000,Churned,2027-07-31,false

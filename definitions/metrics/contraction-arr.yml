@@ -1,0 +1,33 @@
+name: "contraction_arr"
+label: "Contraction ARR"
+version: 1
+status: "certified"
+definition: "Absolute ARR reduction from customers who remain active in the period."
+owner: "Finance / RevOps / CS"
+entity: "subscription_events"
+date_field: "event_date"
+measure:
+  type: "absolute_sum"
+  field: "arr_delta"
+filters:
+  - field: "type"
+    operator: "eq"
+    value: "contraction"
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "owner"
+synonyms:
+  - "downgrade ARR"
+do_not_confuse_with:
+  - "churned_arr"
+caveats:
+  - "Reported as a positive loss amount."
+examples:
+  - "How much contraction ARR happened in 2026-Q3?"
+clarification_triggers: []
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

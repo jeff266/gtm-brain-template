@@ -1,0 +1,32 @@
+name: "grr"
+label: "Gross Revenue Retention"
+version: 1
+status: "certified"
+definition: "Starting ARR minus contraction and churn, divided by starting ARR for the period."
+owner: "CS / Finance / RevOps"
+entity: "subscriptions"
+date_field: "period_start"
+measure:
+  type: "retention"
+  include_expansion: false
+filters: []
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "owner"
+synonyms:
+  - "gross retention"
+  - "GRR"
+do_not_confuse_with:
+  - "nrr"
+  - "gross_renewal_rate_arr"
+caveats:
+  - "Existing customer cohort only. Expansion stays out."
+examples:
+  - "What was GRR in 2026-Q3 by segment?"
+clarification_triggers: []
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

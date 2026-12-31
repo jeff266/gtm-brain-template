@@ -1,0 +1,31 @@
+name: "nrr"
+label: "Net Revenue Retention"
+version: 1
+status: "certified"
+definition: "Starting ARR plus expansion minus contraction and churn, divided by starting ARR for the period."
+owner: "CS / Finance / RevOps"
+entity: "subscriptions"
+date_field: "period_start"
+measure:
+  type: "retention"
+  include_expansion: true
+filters: []
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "owner"
+synonyms:
+  - "net retention"
+  - "NRR"
+do_not_confuse_with:
+  - "grr"
+caveats:
+  - "Report with GRR so expansion does not hide churn."
+examples:
+  - "What was NRR in 2026-Q3 by segment?"
+clarification_triggers: []
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

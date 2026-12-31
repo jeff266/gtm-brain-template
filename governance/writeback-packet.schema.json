@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "required": [
+    "record_id",
+    "field",
+    "before",
+    "after",
+    "evidence",
+    "reason",
+    "risk",
+    "approver",
+    "expiry"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string"
+    },
+    "field": {
+      "type": "string"
+    },
+    "before": {
+      "type": "string"
+    },
+    "after": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "risk": {
+      "type": "string"
+    },
+    "approver": {
+      "type": "string"
+    },
+    "expiry": {
+      "type": "string"
+    }
+  }
+}

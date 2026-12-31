@@ -1,0 +1,98 @@
+contact_id,account_id,name,title,seniority,lifecycle_stage,lead_status,mql_date,sql_date,first_response_hours,source,sal_date,is_test
+contact_001,acct_001,Contact 001,Director RevOps,Director,SQL,Working,2026-01-12,2026-01-16,6,Outbound,2026-01-14,false
+contact_002,acct_001,Contact 002,Head of Sales,VP,SQL,Working,2026-01-19,2026-01-24,12,Partner,2026-01-21,false
+contact_003,acct_002,Contact 003,Operations Manager,Manager,SQL,Working,2026-01-26,2026-02-01,20,Event,2026-01-28,false
+contact_004,acct_002,Contact 004,Chief Operating Officer,C-Level,SQL,Working,2026-02-02,2026-02-09,30,Referral,,false
+contact_005,acct_003,Contact 005,Sales Operations Lead,Manager,MQL,New,2026-02-09,,48,Inbound,2026-02-11,false
+contact_006,acct_003,Contact 006,VP Operations,VP,SQL,Working,2026-02-16,2026-02-25,2,Outbound,2026-02-18,false
+contact_007,acct_004,Contact 007,Director RevOps,Director,SQL,Working,2026-02-23,2026-03-05,6,Partner,2026-02-25,false
+contact_008,acct_004,Contact 008,Head of Sales,VP,SQL,Working,2026-03-02,2026-03-13,12,Event,,false
+contact_009,acct_005,Contact 009,Operations Manager,Manager,SQL,Working,2026-03-09,2026-03-21,20,Referral,2026-03-11,false
+contact_010,acct_005,Contact 010,Chief Operating Officer,C-Level,MQL,New,2026-03-16,,30,Inbound,2026-03-18,false
+contact_011,acct_006,Contact 011,Sales Operations Lead,Manager,SQL,Working,2026-03-23,2026-04-06,48,Outbound,2026-03-25,false
+contact_012,acct_006,Contact 012,VP Operations,VP,SQL,Working,2026-03-30,2026-04-02,2,Partner,,false
+contact_013,acct_007,Contact 013,Director RevOps,Director,SQL,Working,2026-04-06,2026-04-10,6,Event,2026-04-08,false
+contact_014,acct_007,Contact 014,Head of Sales,VP,SQL,Working,2026-04-13,2026-04-18,12,Referral,2026-04-15,false
+contact_015,acct_008,Contact 015,Operations Manager,Manager,MQL,New,2026-04-20,,20,Inbound,2026-04-22,false
+contact_016,acct_008,Contact 016,Chief Operating Officer,C-Level,SQL,Working,2026-04-27,2026-05-04,30,Outbound,,false
+contact_017,acct_009,Contact 017,Sales Operations Lead,Manager,SQL,Working,2026-05-04,2026-05-12,48,Partner,2026-05-06,false
+contact_018,acct_009,Contact 018,VP Operations,VP,SQL,Working,2026-05-11,2026-05-20,2,Event,2026-05-13,false
+contact_019,acct_010,Contact 019,Director RevOps,Director,SQL,Working,2026-05-18,2026-05-28,6,Referral,2026-05-20,false
+contact_020,acct_010,Contact 020,Head of Sales,VP,MQL,New,2026-05-25,,12,Inbound,,false
+contact_021,acct_011,Contact 021,Operations Manager,Manager,SQL,Working,2026-06-01,2026-06-13,20,Outbound,2026-06-03,false
+contact_022,acct_011,Contact 022,Chief Operating Officer,C-Level,SQL,Working,2026-06-08,2026-06-21,30,Partner,2026-06-10,false
+contact_023,acct_012,Contact 023,Sales Operations Lead,Manager,SQL,Working,2026-06-15,2026-06-29,48,Event,2026-06-17,false
+contact_024,acct_012,Contact 024,VP Operations,VP,SQL,Working,2026-06-22,2026-06-25,2,Referral,,false
+contact_025,acct_013,Contact 025,Director RevOps,Director,MQL,New,2026-06-29,,6,Inbound,2026-07-01,false
+contact_026,acct_013,Contact 026,Head of Sales,VP,SQL,Working,2026-07-06,2026-07-11,12,Outbound,2026-07-08,false
+contact_027,acct_014,Contact 027,Operations Manager,Manager,SQL,Working,2026-07-13,2026-07-19,20,Partner,2026-07-15,false
+contact_028,acct_014,Contact 028,Chief Operating Officer,C-Level,SQL,Working,2026-07-20,2026-07-27,30,Event,,false
+contact_029,acct_015,Contact 029,Sales Operations Lead,Manager,SQL,Working,2026-07-27,2026-08-04,48,Referral,2026-07-29,false
+contact_030,acct_015,Contact 030,VP Operations,VP,MQL,New,2026-08-03,,2,Inbound,2026-08-05,false
+contact_031,acct_016,Contact 031,Director RevOps,Director,SQL,Working,2026-08-10,2026-08-20,6,Outbound,2026-08-12,false
+contact_032,acct_016,Contact 032,Head of Sales,VP,SQL,Working,2026-08-17,2026-08-28,12,Partner,,false
+contact_033,acct_017,Contact 033,Operations Manager,Manager,SQL,Working,2026-08-24,2026-09-05,20,Event,2026-08-26,false
+contact_034,acct_017,Contact 034,Chief Operating Officer,C-Level,SQL,Working,2026-08-31,2026-09-13,30,Referral,2026-09-02,false
+contact_035,acct_018,Contact 035,Sales Operations Lead,Manager,MQL,New,2026-09-07,,48,Inbound,2026-09-09,false
+contact_036,acct_018,Contact 036,VP Operations,VP,SQL,Working,2026-09-14,2026-09-17,2,Outbound,,false
+contact_037,acct_019,Contact 037,Director RevOps,Director,SQL,Working,2026-09-21,2026-09-25,6,Partner,2026-09-23,false
+contact_038,acct_019,Contact 038,Head of Sales,VP,SQL,Working,2026-09-28,2026-10-03,12,Event,2026-09-30,false
+contact_039,acct_020,Contact 039,Operations Manager,Manager,SQL,Working,2026-10-05,2026-10-11,20,Referral,2026-10-07,false
+contact_040,acct_020,Contact 040,Chief Operating Officer,C-Level,MQL,New,2026-10-12,,30,Inbound,,false
+contact_041,acct_021,Contact 041,Sales Operations Lead,Manager,SQL,Working,2026-10-19,2026-10-27,48,Outbound,2026-10-21,false
+contact_042,acct_021,Contact 042,VP Operations,VP,SQL,Working,2026-10-26,2026-11-04,2,Partner,2026-10-28,false
+contact_043,acct_022,Contact 043,Director RevOps,Director,SQL,Working,2026-11-02,2026-11-12,6,Event,2026-11-04,false
+contact_044,acct_022,Contact 044,Head of Sales,VP,SQL,Working,2026-11-09,2026-11-20,12,Referral,,false
+contact_045,acct_023,Contact 045,Operations Manager,Manager,MQL,New,2026-11-16,,20,Inbound,2026-11-18,false
+contact_046,acct_023,Contact 046,Chief Operating Officer,C-Level,SQL,Working,2026-11-23,2026-12-06,30,Outbound,2026-11-25,false
+contact_047,acct_024,Contact 047,Sales Operations Lead,Manager,SQL,Working,2026-11-30,2026-12-14,48,Partner,2026-12-02,false
+contact_048,acct_024,Contact 048,VP Operations,VP,SQL,Working,2026-01-11,2026-01-14,2,Event,,false
+contact_049,acct_025,Contact 049,Director RevOps,Director,SQL,Working,2026-01-18,2026-01-22,6,Referral,2026-01-20,false
+contact_050,acct_025,Contact 050,Head of Sales,VP,MQL,New,2026-01-25,,12,Inbound,2026-01-27,false
+contact_051,acct_026,Contact 051,Operations Manager,Manager,SQL,Working,2026-02-01,2026-02-07,20,Outbound,2026-02-03,false
+contact_052,acct_026,Contact 052,Chief Operating Officer,C-Level,SQL,Working,2026-02-08,2026-02-15,30,Partner,,false
+contact_053,acct_027,Contact 053,Sales Operations Lead,Manager,SQL,Working,2026-02-15,2026-02-23,48,Event,2026-02-17,false
+contact_054,acct_027,Contact 054,VP Operations,VP,SQL,Working,2026-02-22,2026-03-03,2,Referral,2026-02-24,false
+contact_055,acct_028,Contact 055,Director RevOps,Director,MQL,New,2026-03-01,,6,Inbound,2026-03-03,false
+contact_056,acct_028,Contact 056,Head of Sales,VP,SQL,Working,2026-03-08,2026-03-19,12,Outbound,,false
+contact_057,acct_029,Contact 057,Operations Manager,Manager,SQL,Working,2026-03-15,2026-03-27,20,Partner,2026-03-17,false
+contact_058,acct_029,Contact 058,Chief Operating Officer,C-Level,SQL,Working,2026-03-22,2026-04-04,30,Event,2026-03-24,false
+contact_059,acct_030,Contact 059,Sales Operations Lead,Manager,SQL,Working,2026-03-29,2026-04-12,48,Referral,2026-03-31,false
+contact_060,acct_030,Contact 060,VP Operations,VP,MQL,New,2026-04-05,,2,Inbound,,false
+contact_061,acct_031,Contact 061,Director RevOps,Director,SQL,Working,2026-04-12,2026-04-16,6,Outbound,2026-04-14,false
+contact_062,acct_031,Contact 062,Head of Sales,VP,SQL,Working,2026-04-19,2026-04-24,12,Partner,2026-04-21,false
+contact_063,acct_032,Contact 063,Operations Manager,Manager,SQL,Working,2026-04-26,2026-05-02,20,Event,2026-04-28,false
+contact_064,acct_032,Contact 064,Chief Operating Officer,C-Level,SQL,Working,2026-05-03,2026-05-10,30,Referral,,false
+contact_065,acct_033,Contact 065,Sales Operations Lead,Manager,MQL,New,2026-05-10,,48,Inbound,2026-05-12,false
+contact_066,acct_033,Contact 066,VP Operations,VP,SQL,Working,2026-05-17,2026-05-26,2,Outbound,2026-05-19,false
+contact_067,acct_034,Contact 067,Director RevOps,Director,SQL,Working,2026-05-24,2026-06-03,6,Partner,2026-05-26,false
+contact_068,acct_034,Contact 068,Head of Sales,VP,SQL,Working,2026-05-31,2026-06-11,12,Event,,false
+contact_069,acct_035,Contact 069,Operations Manager,Manager,SQL,Working,2026-06-07,2026-06-19,20,Referral,2026-06-09,false
+contact_070,acct_035,Contact 070,Chief Operating Officer,C-Level,MQL,New,2026-06-14,,30,Inbound,2026-06-16,false
+contact_071,acct_036,Contact 071,Sales Operations Lead,Manager,SQL,Working,2026-06-21,2026-07-05,48,Outbound,2026-06-23,false
+contact_072,acct_036,Contact 072,VP Operations,VP,SQL,Working,2026-06-28,2026-07-01,2,Partner,,false
+contact_073,acct_037,Contact 073,Director RevOps,Director,SQL,Working,2026-07-05,2026-07-09,6,Event,2026-07-07,false
+contact_074,acct_037,Contact 074,Head of Sales,VP,SQL,Working,2026-07-12,2026-07-17,12,Referral,2026-07-14,false
+contact_075,acct_038,Contact 075,Operations Manager,Manager,MQL,New,2026-07-19,,20,Inbound,2026-07-21,false
+contact_076,acct_038,Contact 076,Chief Operating Officer,C-Level,SQL,Working,2026-07-26,2026-08-02,30,Outbound,,false
+contact_077,acct_039,Contact 077,Sales Operations Lead,Manager,SQL,Working,2026-08-02,2026-08-10,48,Partner,2026-08-04,false
+contact_078,acct_039,Contact 078,VP Operations,VP,SQL,Working,2026-08-09,2026-08-18,2,Event,2026-08-11,false
+contact_079,acct_040,Contact 079,Director RevOps,Director,SQL,Working,2026-08-16,2026-08-26,6,Referral,2026-08-18,false
+contact_080,acct_040,Contact 080,Head of Sales,VP,MQL,New,2026-08-23,,12,Inbound,,false
+contact_081,acct_041,Contact 081,Operations Manager,Manager,SQL,Working,2026-08-30,2026-09-11,20,Outbound,2026-09-01,false
+contact_082,acct_041,Contact 082,Chief Operating Officer,C-Level,SQL,Working,2026-09-06,2026-09-19,30,Partner,2026-09-08,false
+contact_083,acct_042,Contact 083,Sales Operations Lead,Manager,SQL,Working,2026-09-13,2026-09-27,48,Event,2026-09-15,false
+contact_084,acct_042,Contact 084,VP Operations,VP,SQL,Working,2026-09-20,2026-09-23,2,Referral,,false
+contact_085,acct_043,Contact 085,Director RevOps,Director,MQL,New,2026-09-27,,6,Inbound,2026-09-29,false
+contact_086,acct_043,Contact 086,Head of Sales,VP,SQL,Working,2026-10-04,2026-10-09,12,Outbound,2026-10-06,false
+contact_087,acct_044,Contact 087,Operations Manager,Manager,SQL,Working,2026-10-11,2026-10-17,20,Partner,2026-10-13,false
+contact_088,acct_044,Contact 088,Chief Operating Officer,C-Level,SQL,Working,2026-10-18,2026-10-25,30,Event,,false
+contact_089,acct_045,Contact 089,Sales Operations Lead,Manager,SQL,Working,2026-10-25,2026-11-02,48,Referral,2026-10-27,false
+contact_090,acct_045,Contact 090,VP Operations,VP,MQL,New,2026-11-01,,2,Inbound,2026-11-03,false
+contact_091,acct_046,Contact 091,Director RevOps,Director,SQL,Working,2026-11-08,2026-11-18,6,Outbound,2026-11-10,false
+contact_092,acct_046,Contact 092,Head of Sales,VP,SQL,Working,2026-11-15,2026-11-26,12,Partner,,false
+contact_093,acct_047,Contact 093,Operations Manager,Manager,SQL,Working,2026-11-22,2026-12-04,20,Event,2026-11-24,false
+contact_094,acct_047,Contact 094,Chief Operating Officer,C-Level,SQL,Working,2026-11-29,2026-12-12,30,Referral,2026-12-01,false
+contact_095,acct_048,Contact 095,Sales Operations Lead,Manager,MQL,New,2026-01-10,,48,Inbound,2026-01-12,false
+contact_096,acct_048,Contact 096,VP Operations,VP,SQL,Working,2026-01-17,2026-01-20,2,Outbound,,false
+contact_test,acct_test,Test Contact,Admin,Manager,SQL,Working,2026-10-01,2026-10-02,1,Inbound,2026-10-02,true

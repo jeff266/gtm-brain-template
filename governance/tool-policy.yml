@@ -1,0 +1,16 @@
+read_tools:
+  - list_metrics
+  - describe_metric
+  - list_dimensions
+  - query_metric
+  - explain_metric
+approval_required_tools:
+  - propose_writeback
+  - send_message
+  - post_content
+  - change_definition
+  - change_permission
+forbidden_for_certified_numbers:
+  - raw_sql
+  - invented_crm_filters
+  - silent_definition_change

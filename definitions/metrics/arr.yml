@@ -1,0 +1,34 @@
+name: "arr"
+label: "ARR"
+version: 1
+status: "certified"
+definition: "Annual recurring revenue from subscriptions active at period end."
+owner: "Finance / RevOps"
+entity: "subscriptions"
+date_field: "period_end"
+measure:
+  type: "snapshot_sum"
+  field: "arr"
+filters: []
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "owner"
+synonyms:
+  - "ending ARR"
+  - "active ARR"
+do_not_confuse_with:
+  - "new_arr"
+  - "net_new_arr"
+  - "bookings"
+caveats:
+  - "Snapshot at period end. Start date must be on or before period end and end date must be blank or after period end."
+examples:
+  - "What was ARR at the end of 2026-Q3 by segment?"
+clarification_triggers:
+  - "User says ARR without ending, new, or net new."
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

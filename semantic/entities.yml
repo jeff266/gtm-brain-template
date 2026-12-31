@@ -1,0 +1,25 @@
+entities:
+  - name: account
+    primary_key: account_id
+    table: accounts.csv
+    description: Fictional company account.
+  - name: contact
+    primary_key: contact_id
+    table: contacts.csv
+    description: Fictional person tied to an account.
+  - name: opportunity
+    primary_key: opportunity_id
+    table: opportunities.csv
+    description: Fictional deal with stage, amount, dates, source, and owner.
+  - name: subscription
+    primary_key: subscription_id
+    table: subscriptions.csv
+    description: Fictional recurring revenue contract.
+  - name: subscription_event
+    primary_key: event_id
+    table: subscription_events.csv
+    description: ARR movement event.
+  - name: activity
+    primary_key: activity_id
+    table: activities.csv
+    description: Synthetic sales activity with stated facts.

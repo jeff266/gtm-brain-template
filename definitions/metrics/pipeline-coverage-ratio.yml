@@ -1,0 +1,34 @@
+name: "pipeline_coverage_ratio"
+label: "Pipeline Coverage Ratio"
+version: 1
+status: "certified"
+definition: "Open qualified pipeline closing in the period divided by remaining bookings target for the period."
+owner: "RevOps"
+entity: "opportunities"
+date_field: "close_date"
+measure:
+  type: "coverage"
+filters:
+  - field: "type"
+    operator: "in"
+    value:
+      - "new_business"
+      - "expansion"
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+synonyms:
+  - "coverage"
+  - "pipeline to target"
+do_not_confuse_with:
+  - "open_qualified_pipeline"
+caveats:
+  - "Remaining target subtracts closed won amount already booked in the period. Segment is the supported slice in v0."
+examples:
+  - "What is pipeline coverage for 2026-Q4 by segment?"
+clarification_triggers: []
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

@@ -1,0 +1,9 @@
+owner: RevOps
+grain: one row per account
+primary_key: account_id
+required_fields: [account_id, name, segment, industry, region, owner, is_test]
+allowed_values:
+  segment: [SMB, Mid-Market, Enterprise]
+pii: none in fictional data
+ai_use: dimensions and account context
+breaking_change_policy: pull request plus metric owner approval

@@ -1,0 +1,45 @@
+name: "qualified_pipeline"
+label: "Qualified Pipeline"
+version: 1
+status: "certified"
+definition: "Sum of new business opportunity amount for deals that reached qualification in the period and have a qualification reason."
+owner: "RevOps"
+entity: "opportunities"
+date_field: "qualified_date"
+measure:
+  type: "sum"
+  field: "amount"
+filters:
+  - field: "type"
+    operator: "eq"
+    value: "new_business"
+  - field: "qualification_reason"
+    operator: "not_empty"
+    value: true
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "industry"
+  - "region"
+  - "owner"
+  - "source"
+  - "type"
+  - "stage"
+  - "forecast_category"
+synonyms:
+  - "qualified pipeline created"
+  - "SQO pipeline value"
+do_not_confuse_with:
+  - "pipeline_created"
+  - "open_qualified_pipeline"
+caveats:
+  - "Qualified date controls the period. Expansion and renewal deals stay out."
+examples:
+  - "What was qualified pipeline in 2026-Q3 by segment?"
+clarification_triggers:
+  - "User says pipeline without created, qualified, or open."
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

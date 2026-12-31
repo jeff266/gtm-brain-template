@@ -1,0 +1,52 @@
+name: "open_qualified_pipeline"
+label: "Open Qualified Pipeline"
+version: 1
+status: "certified"
+definition: "Sum of open qualified new business and expansion deal amount with close date in the selected period, measured as a snapshot of the synthetic data."
+owner: "RevOps"
+entity: "opportunities"
+date_field: "close_date"
+measure:
+  type: "sum"
+  field: "amount"
+filters:
+  - field: "stage"
+    operator: "not_in"
+    value:
+      - "Closed Won"
+      - "Closed Lost"
+  - field: "qualification_reason"
+    operator: "not_empty"
+    value: true
+  - field: "type"
+    operator: "in"
+    value:
+      - "new_business"
+      - "expansion"
+exclusions:
+  - "is_test = true"
+dimensions:
+  - "segment"
+  - "industry"
+  - "region"
+  - "owner"
+  - "source"
+  - "type"
+  - "stage"
+  - "forecast_category"
+synonyms:
+  - "open SQO pipeline"
+  - "qualified open pipeline"
+do_not_confuse_with:
+  - "qualified_pipeline"
+  - "pipeline_created"
+caveats:
+  - "State the snapshot assumption. The synthetic file has one current stage per deal."
+examples:
+  - "How much open qualified pipeline closes in 2026-Q4 by owner?"
+clarification_triggers:
+  - "User says pipeline without created, qualified, or open."
+change_log:
+  - version: 1
+    date: "2026-12-30"
+    note: "Initial fictional-company definition."

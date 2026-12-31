@@ -1,0 +1,4 @@
+account:
+  primary_key: account_id
+  required: [name, segment, industry, region, owner]
+  dimensions: [segment, industry, region, icp_tier]

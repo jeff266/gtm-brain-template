@@ -1,0 +1,5 @@
+opportunity:
+  primary_key: opportunity_id
+  required: [account_id, type, stage, amount, created_date, close_date, forecast_category, source, owner]
+  qualification_required: [qualified_date, qualification_reason, next_step_date]
+  dimensions: [segment, industry, region, owner, source, type, stage, forecast_category]
